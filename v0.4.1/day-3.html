@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 03 · 写一条得体又不尴尬的消息｜AI 实战 7 天</title>
+  <meta name="description" content="要给老师、领导、客户或朋友发一条不太好措辞的消息？让 AI 先出 3 个版本，再帮你挑出可能让人不舒服的地方。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="DAY 03 · 写一条得体又不尴尬的消息｜AI 实战 7 天">
+  <meta property="og:description" content="要给老师、领导、客户或朋友发一条不太好措辞的消息？让 AI 先出 3 个版本，再帮你挑出可能让人不舒服的地方。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAY 03 · 写一条得体又不尴尬的消息｜AI 实战 7 天">
+  <meta name="twitter:description" content="要给老师、领导、客户或朋友发一条不太好措辞的消息？让 AI 先出 3 个版本，再帮你挑出可能让人不舒服的地方。">
+  <script type="application/json" id="page-data">{"day": 3, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script type="application/json" id="prompt-data">{"d3-main": {"template": "请帮我写一条发给{{recipient}}的消息。\n我们的关系：{{relationship}}\n我的目的：{{goal}}\n背景（必须真实；不要替我编理由）：{{background}}\n我最怕说错什么 / 最怕对方怎么想：{{fear}}\n语气要求：{{tone}}；不要官腔，不要空话，不要夸张。\n\n请给我 3 个明显不同的版本，不要只换语气词：\nA. 最短、最直接（不超过 80 字）\nB. 更体贴、先照顾对方感受（不超过 90 字）\nC. 更正式、边界更清楚（不超过 120 字）\n\n每版后，用一句话指出：对方最可能不舒服或误解的点（这是推测，是否成立由我按对对方的了解判断）。最后给一个你推荐的合并版，并说明理由。不要替我承诺任何时间、金额或责任。", "presets": [{"label": "向领导请假", "values": {"recipient": "我的直属领导", "relationship": "平时工作有接触，不算熟", "goal": "请对方同意我周五请假一天", "background": "这周五家里有事需要回老家一趟，手头的工作我会提前安排好交接", "fear": "怕领导觉得我在找借口，语气要诚恳、不卑微", "tone": "礼貌、简洁、不卑微"}}, {"label": "跟房东商量晚几天交租", "values": {"recipient": "我的房东", "relationship": "平时只在微信联系，关系还行", "goal": "请对方同意我这个月晚 5 天交房租", "background": "这个月工资晚发了一周，房租想晚 5 天交，愿意补一点心意", "fear": "怕房东觉得我不靠谱，以后不租给我", "tone": "诚恳、把时间说死、不卖惨"}}, {"label": "给客户回消息", "values": {"recipient": "合作方的项目负责人", "relationship": "合作过两次，平时在群里沟通", "goal": "请对方把确认时间往后延两天", "background": "我们这边还在等内部数据，周日之前一定能给最终版", "fear": "怕客户觉得我们不专业，也怕显得在拖延", "tone": "专业、简洁、给出明确新时间"}}], "vars": [{"key": "recipient", "label": "发给谁", "fallback": "【对方身份】", "value": "我的直属领导", "blockEmpty": false, "blockLabel": "发给谁", "warnEmpty": ""}, {"key": "relationship", "label": "你们的关系", "fallback": "【关系与熟悉程度】", "value": "平时工作有接触，不算熟", "blockEmpty": false, "blockLabel": "你们的关系", "warnEmpty": ""}, {"key": "goal", "label": "我的目的", "fallback": "【你想让对方做的事】", "value": "请对方同意我周五请假一天", "blockEmpty": false, "blockLabel": "我的目的", "warnEmpty": ""}, {"key": "background", "label": "背景（必须是真实的）", "fallback": "【背景】", "value": "这周五家里有事需要回老家一趟，手头的工作我会提前安排好交接", "blockEmpty": false, "blockLabel": "背景（必须是真实的）", "warnEmpty": ""}, {"key": "fear", "label": "我最怕说错什么 / 最怕对方怎么想", "fallback": "【你最怕说错什么】", "value": "怕领导觉得我在找借口，语气要诚恳、不卑微", "blockEmpty": false, "blockLabel": "我最怕说错什么 / 最怕对方怎么想", "warnEmpty": ""}, {"key": "tone", "label": "语气要求", "fallback": "【语气要求】", "value": "礼貌、简洁、不卑微", "blockEmpty": false, "blockLabel": "语气要求", "warnEmpty": ""}]}}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-task" data-page="task" data-day="3">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AI 实战 7 天 · 首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>一份免费的动手练习册</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <a class="mobile-days-link" href="index.html#days">目录</a>
+      <a class="progress-chip" href="day-1.html" data-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-progress-count-wrap hidden><strong data-progress-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="task-page">
+    <article>
+      <header class="task-hero">
+        <div class="wrap">
+          <div class="task-topline">
+            <a class="back-link" href="index.html#days">← 7 天目录</a>
+            <span class="task-index">DAY 03 / 07</span>
+          </div>
+          <div class="task-hero-grid">
+            <div class="task-hero-copy">
+              <p class="kicker"><span class="kicker-star" aria-hidden="true">✳</span> DAY 03 · 沟通表达 · 约 15–20 分钟</p>
+              <h1>写一条得体<br>又不尴尬的消息</h1>
+              <p class="task-lede">要给老师、领导、客户或朋友发一条不太好措辞的消息？让 AI 先出 3 个版本，再帮你挑出可能让人不舒服的地方。</p>
+              <div class="use-cases" aria-label="什么时候用得上"><span class="use-cases-label">用得上</span><span class="use-case">请假 / 调班 / 报备</span><span class="use-case">催进度、拒绝、道歉</span><span class="use-case">给客户或房东回消息</span></div>
+              <p class="task-principle"><span class="hand">今天的原则</span><span>告诉它你们的关系、你的目的，还有你最怕说错什么。</span></p>
+            </div>
+            <aside class="outcome-card" aria-label="今天你会带走">
+              <h2>今天你会带走</h2>
+              <p class="outcome-big">3 个风格不同的版本，选一个最像你的，改到敢发出去。</p>
+              <ul>
+                <li>3 个版本，各有分寸（短 / 体贴 / 正式）</li><li>提前知道哪里可能冒犯人</li><li>一个更像你会说出口的最终版</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap task-layout">
+        <aside class="task-toc" aria-label="本页目录">
+          <p class="mono">本页目录</p>
+          <a href="#steps">跟着做</a>
+          <a href="#help">AI 救急话</a>
+          <a href="#checklist">自查表</a>
+          <a href="#example">合格样例</a>
+          <a href="#notes">写下成果</a>
+          <a href="#why">为什么这样问</a>
+          <a href="#pitfalls">容易踩的坑</a>
+          <a href="#extra">课外小知识</a>
+          <a href="#stamp">盖章</a>
+          <span class="toc-status" data-task-status>尚未盖章</span>
+          <button class="btn btn--tiny btn--yellow toc-cta" type="button" data-complete-btn>完成并盖章</button>
+          <a class="btn btn--tiny btn--yellow toc-cta" href="day-4.html" data-next-link hidden>继续第 4 天 →</a>
+        </aside>
+        <div class="task-article">
+          <div class="tool-note">
+            <span class="tool-note-icon" aria-hidden="true">✳</span>
+            <p><strong>开始前 30 秒：</strong>用你已有的 AI（DeepSeek、豆包、Kimi、通义千问都行；还没有就先注册一个）。这个站不用注册，下面的提示词能整段复制。</p>
+          </div>
+          <div class="lite-link-banner">
+            <span>觉得字多、看着累？</span>
+            <a href="lite-day-3.html">看今天的大字精简版 →</a>
+          </div>
+
+          <section class="task-section" id="steps">
+            <h2 class="task-h2"><span class="task-h2-num">01</span>跟着做</h2>
+            <ol class="steps">
+<li class="step">
+  <span class="step-num" aria-hidden="true">1</span>
+  <div class="step-body">
+    <h3>先想清楚 5 件事</h3>
+    <p>发给谁？你们什么关系？你想让对方做什么？背景是什么？你最怕说错什么、最怕对方怎么想？想不清楚就先在纸上写关键词，别急着打开 AI。下面三个例子可以整段套用；也可以只改其中几个空，但记得把其他例子也改成你的情况。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">2</span>
+  <div class="step-body">
+    <h3>填好情况，让 AI 写 3 版</h3>
+    <p>把你和对方的关系、你的目的、语气要求、最怕的点写进去。背景必须是真实的——AI 只帮你表达，不帮你编理由。</p>
+<div class="prompt-card" data-prompt-card data-prompt-id="d3-main">
+  <div class="prompt-head">
+    <span class="prompt-label">主提示词 · 3 个明确不同的版本 + 风险提示</span>
+    <button class="copy-btn" type="button" data-copy-prompt>复制提示词</button>
+  </div>
+  <div class="prompt-fields">
+    <div class="field"><label class="field-label" for="f-d3-main-recipient">发给谁</label><input id="f-d3-main-recipient" type="text" data-var="recipient" value="我的直属领导" placeholder="例如：我的直属领导 / 导师 / 房东" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d3-main-relationship">你们的关系</label><input id="f-d3-main-relationship" type="text" data-var="relationship" value="平时工作有接触，不算熟" placeholder="例如：不太熟，平时主要在课程群里沟通" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d3-main-goal">我的目的</label><input id="f-d3-main-goal" type="text" data-var="goal" value="请对方同意我周五请假一天" placeholder="例如：请对方同意我周五请假一天" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d3-main-background">背景（必须是真实的）</label><textarea id="f-d3-main-background" data-var="background" rows="4" placeholder="例如：这周五家里有事需要回老家一趟，工作会提前交接" spellcheck="false">这周五家里有事需要回老家一趟，手头的工作我会提前安排好交接</textarea></div><div class="field field--wide"><label class="field-label" for="f-d3-main-fear">我最怕说错什么 / 最怕对方怎么想</label><input id="f-d3-main-fear" type="text" data-var="fear" value="怕领导觉得我在找借口，语气要诚恳、不卑微" placeholder="例如：怕老师觉得我在找借口，或怕显得太强硬" autocomplete="off" spellcheck="false"></div><div class="field"><label class="field-label" for="f-d3-main-tone">语气要求</label><input id="f-d3-main-tone" type="text" data-var="tone" value="礼貌、简洁、不卑微" placeholder="例如：礼貌、简洁、不卑微" autocomplete="off" spellcheck="false"></div>
+    <div class="presets" role="group" aria-label="整段套用示例场景"><span class="presets-label">没想好？整段套用示例：</span><button type="button" class="chip preset-chip" data-preset="0">向领导请假</button><button type="button" class="chip preset-chip" data-preset="1">跟房东商量晚几天交租</button><button type="button" class="chip preset-chip" data-preset="2">给客户回消息</button></div>
+  </div>
+  <div class="prompt-preview">
+    <pre data-prompt-text>请帮我写一条发给【对方身份】的消息。
+我们的关系：【关系与熟悉程度】
+我的目的：【你想让对方做的事】
+背景（必须真实；不要替我编理由）：【背景】
+我最怕说错什么 / 最怕对方怎么想：【你最怕说错什么】
+语气要求：【语气要求】；不要官腔，不要空话，不要夸张。
+
+请给我 3 个明显不同的版本，不要只换语气词：
+A. 最短、最直接（不超过 80 字）
+B. 更体贴、先照顾对方感受（不超过 90 字）
+C. 更正式、边界更清楚（不超过 120 字）
+
+每版后，用一句话指出：对方最可能不舒服或误解的点（这是推测，是否成立由我按对对方的了解判断）。最后给一个你推荐的合并版，并说明理由。不要替我承诺任何时间、金额或责任。</pre>
+  </div>
+  <p class="prompt-hint">方框里是示例；可以点「整段套用」换一个场景，或至少改一处与你有关的信息，再复制。</p>
+</div>
+<details class="fold" id="help">
+  <summary>
+    <h2 class="fold-title">卡住了？AI 不配合的 7 句救急话</h2>
+    <span class="fold-meta">点开</span>
+  </summary>
+  <div class="fold-body">
+    <ul class="help-list">
+<li><strong>它一口气全讲完了，没等我说「继续」</strong><p>没关系，按编号直接读。想让它停一下，就说：「只讲第 2 点，讲完停下来等我。」</p></li>
+<li><strong>它没按格式 / 没给表格</strong><p>把要求再贴一次，并说：「请严格只输出这个格式，不要加解释。」表格就写「只输出一张表格，列名用……」。</p></li>
+<li><strong>它说「已读完全文」，但答得很泛</strong><p>让它「逐字引用最后一段，并说出总页数 / 总节数」；对不上就分段再问。别问「你读到第几页」。</p></li>
+<li><strong>它给不出原文 / 页码</strong><p>说：「找不到就写『找不到』，不要编。」没有原文的结论不要用。</p></li>
+<li><strong>它只夸自己 / 不肯挑毛病</strong><p>改成：「请找 2 个可能不成立的前提或反例；如果没有，就说明为什么。」</p></li>
+<li><strong>上传失败 / 文件太大</strong><p>只粘目录 + 你最关心的 2–3 页；或者分两次问，再对照结论。</p></li>
+<li><strong>回答太短、太空</strong><p>要它「每个要点后面加一个具体例子或原文引用」；或者让它「只讲第 1 点，讲具体一点」。</p></li>
+    </ul>
+  </div>
+</details>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">3</span>
+  <div class="step-body">
+    <h3>让它当一回「挑刺的对方」</h3>
+    <p>选一版最像你的，再让它改得更自然；或者让它替你想好对方拒绝、拖延时怎么接。</p>
+<div class="followups"><div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 改得像普通人说话</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">把 B 版改得更像普通人说话：删掉「首先、其次、特此」这类词，保留所有关键信息，长度不超过 100 字。</p>
+</div>
+<div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 对方拒绝 / 已读不回时怎么接</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">如果对方拒绝、拖延或已读不回，我该怎么礼貌跟进？请给我两个简短版本：一个继续争取，一个先退一步。把「我这周安排不开」换成对方可能的话。</p>
+</div></div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">4</span>
+  <div class="step-body">
+    <h3>读出声，改到像你</h3>
+    <p>大声念一遍，拗口的地方就是不像你的地方，让它重写。确认时间、金额、人名、承诺都对，再贴到下面存好。</p>
+  </div>
+</li>
+</ol>
+          </section>
+
+          <div class="after-steps">
+            <p>做完这 4 步了？下一步：把成果写下来、对照自查、盖章。</p>
+            <a class="btn btn--primary" href="#checklist">去自查 → 写下成果 → 盖章</a>
+          </div>
+
+          <div class="checklist-card" id="checklist">
+  <div class="card-head">
+    <h2 class="task-h2">做完后，自己对照一遍</h2>
+    <span class="check-count" data-check-count>0 / 4</span>
+  </div>
+  <p class="check-hint" data-check-hint>4 项都打勾，再往下盖章。每一项都要能指给自己看，不是「差不多」。自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+  <div class="checklist">
+    <label class="check">
+      <input type="checkbox" data-check-index="0">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">给一个朋友看，TA 能说出我在跟谁说话、想请对方做什么；消息里有具体称呼、事由和明确请求</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="1">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我删掉了至少 2 处套话 / 官腔（写出删了什么）</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="2">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我能指出 1 个对方可能误解的点，并在消息里处理了</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="3">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">时间、金额、人名、承诺都核对过，没有让 AI 替我编理由</span>
+    </label>
+  </div>
+</div>
+          <details class="fold example-fold" id="example">
+  <summary>
+    <h2 class="fold-title">做完对照：一份合格样例</h2>
+    <span class="fold-meta">展开看</span>
+  </summary>
+  <div class="fold-body">
+    <p class="example-title">示例：一条敢发出去的最终版消息</p>
+    <pre class="example-body">张经理您好，我是小林。周五家里有事需要回老家一趟，想向您请一天假。手头的工作我会提前安排好交接，当天的进度也会同步给您。给您添麻烦了，您看可以吗？
+
+我改掉的：把 AI 写的「特此恳请批准」改成「您看可以吗」；删掉「非常感谢您的理解与支持」；把「本人」改成「我」。
+我处理的雷点：怕领导觉得我临时请假不负责——所以主动写了「工作会提前交接」。</pre>
+    <p class="example-foot">示例为示意；把「小林」「张经理」换成你的真实情况。</p>
+  </div>
+</details>
+          
+          <div class="note-card" id="notes">
+  <div class="note-head">
+    <h2 class="task-h2">存下你的最终版</h2>
+    <span class="note-status" data-note-status>只保存在本机</span>
+  </div>
+  <textarea data-note rows="6" aria-label="存下你的最终版" placeholder="粘贴你准备发出去的那一版消息……
+
+我改掉的地方：……
+我处理的雷点：……" spellcheck="false"></textarea>
+</div>
+
+          <details class="fold" id="why">
+            <summary>
+              <h2 class="fold-title">为什么这样问</h2>
+              <span class="fold-meta">3 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <div class="why-list">
+<div class="why-item">
+  <h3>关系决定称呼和分寸</h3>
+  <p>对领导、对老师、对熟朋友，同一件事的说法完全不同。把这些交代清楚，比说「写得得体一点」有用。</p>
+</div>
+<div class="why-item">
+  <h3>给 3 个明显不同的版本</h3>
+  <p>第一版往往是最套路的。短、体贴、正式各一版，你才能挑一个最像自己、最不像 AI 的。</p>
+</div>
+<div class="why-item">
+  <h3>让它提前指出雷点</h3>
+  <p>它能帮你预演几种可能的读法——但它猜不准对方怎么想。是否成立，要用你对对方的了解判断；也别为了稳妥把自己改得不像自己。</p>
+</div>
+</div>
+            </div>
+          </details>
+
+          <details class="fold" id="pitfalls">
+            <summary>
+              <h2 class="fold-title">容易踩的坑</h2>
+              <span class="fold-meta">4 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <ul class="pitfall-list">
+<li>把真名、公司、手机号等隐私直接贴进去——换成「王老师」「某公司」就行。</li>
+<li>让 AI 替你承诺你还没想好的事——时间、金额、责任都自己确认；背景必须真实，不编理由。</li>
+<li>原样复制那种一眼 AI 的客套话——读一遍、改两句，去掉「感谢您的理解与支持」。</li>
+<li>投诉、离职、索赔等正式事项：保留书面记录，措辞可以请 AI 帮，决定和证据自己来。</li>
+</ul>
+            </div>
+          </details>
+
+          <details class="fold extra-fold" id="extra">
+            <summary>
+              <h2 class="fold-title">课外小知识</h2>
+              <span class="fold-meta">1 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <h3>AI 写的消息，为什么不像你？</h3>
+              <p>AI 会把话说得很漂亮，但不像你平时说话。最后那两句，一定要用自己的口气改。</p>
+            </div>
+          </details>
+
+          <section class="complete-panel" id="stamp" aria-labelledby="stamp-title">
+  <div class="complete-idle" data-complete-idle>
+    <p class="eyebrow">最后一步</p>
+    <h2 id="stamp-title">这一天，做完了吗？</h2>
+    <p>4 项自查都打上勾、把成果写进上面，再点这里给自己盖个章。想再改改也没关系——以后随时可以回来。</p>
+    <button class="btn btn--yellow" type="button" data-complete-btn>完成第 3 天，盖章 <span aria-hidden="true">✓</span></button>
+    <p class="complete-fine">建议 4 项自查都勾上；有特殊情况也可以跳过。盖章只保存在这台设备上。</p>
+  </div>
+  <div class="complete-done" data-complete-done hidden>
+    <div class="done-layout">
+      <div class="stamp-seal" aria-hidden="true"><span class="stamp-seal-word">已盖章</span><span class="stamp-seal-day">DAY 03</span></div>
+      <div class="done-copy">
+        <p class="eyebrow">已盖章</p>
+        <h2>第 3 天，完成。</h2>
+        <p>今天的笔记已保存在这台设备上。明天见——第 4 天：让 AI 帮你做选择，而不是替你做决定。也可以先去「我的成果册」看看。</p>
+        <div class="done-actions">
+          <a class="btn btn--yellow" href="day-4.html">继续第 4 天：选择 →</a>
+          <button class="btn btn--ghost-light" type="button" data-open-share>生成进度卡</button>
+          <a class="btn btn--ghost-light" href="portfolio.html">我的成果册</a>
+        </div>
+        <p class="done-quiet"><a href="index.html#days">回到 7 天目录</a><span>·</span><button type="button" class="link-quiet" data-undo-complete>撤销这一天的盖章</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+          <nav class="pager" aria-label="上一天 / 下一天">
+<a class="pager-link" href="day-2.html"><span class="pager-label">← 上一天 · DAY 02</span><span class="pager-title">把杂乱资料，变成一页摘要</span></a>
+<a class="pager-link pager-link--next" href="day-4.html"><span class="pager-label">下一天 · DAY 04 →</span><span class="pager-title">让 AI 帮你做选择，而不是替你做决定</span></a>
+</nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-day">DAY 03 · 消息</span>
+      <span class="mobile-bar-note" data-bar-note>自查 0 / 4</span>
+    </div>
+    <button class="btn btn--yellow btn--tiny" type="button" data-bar-btn>先看步骤</button>
+    <a class="btn btn--yellow btn--tiny" href="day-4.html" data-next-link hidden>继续第 4 天 →</a>
+  </div>
+  <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+    <div class="stamp-big"><span class="stamp-big-day">DAY 03</span><span class="stamp-big-word">已盖章</span></div>
+    <p class="stamp-overlay-note">第 3 天 · 完成，干得漂亮</p>
+  </div>
+  
+  <div class="gate-dialog" id="gateDialog" hidden>
+    <div class="gate-backdrop" data-gate-cancel></div>
+    <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <p class="mono">还差一点</p>
+      <h2 id="gate-title">还有 <span data-gate-count>2</span> 项自查没勾</h2>
+      <p data-gate-text>还有 2 项自查没勾。建议回去补完；如果确实有特殊情况，也可以仍然盖章。</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" data-gate-cancel>回去补勾</button>
+        <button class="btn" type="button" data-gate-proceed>仍然盖章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天</p>
+        <p>一份免费的动手练习册：7 天 7 张任务卡，每天 15–30 分钟，用 AI 做完 7 件真事。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="finish.html">结业挑战</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="feedback.html">写反馈 / 找作者</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>免登录 · 进度只存本机</strong></p>
+        <p>7 天 7 张卡，全部免费；进度和笔记只保存在这台设备的浏览器里。</p>
+        <p class="footer-fine">本站是独立制作的免费学习材料，不代表任何 AI 厂商。AI 输出可能有误，重要信息请核实。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.4.1 · 7 天 · 7 张卡</span>
+    </div>
+  </footer>
+
+  <div id="share" aria-hidden="true"></div>
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close" type="button" data-close-share aria-label="关闭">×</button>
+      <div class="share-preview">
+        <img id="shareImage" alt="我的 7 天进度卡预览" width="1080" height="1350">
+        <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="share-actions">
+        <p class="mono">我的进度卡</p>
+        <h2 id="shareTitle">我的 7 天进度卡</h2>
+        <p data-share-copy>把这张图发到朋友圈或小红书，告诉朋友你已经做到哪一天了。</p>
+        <button class="btn btn--primary" type="button" id="downloadShare">保存图片并复制文案</button>
+        <button class="btn" type="button" id="copyShareText">只复制文案（含网址）</button>
+        <p class="share-tip" data-share-hint>手机上也可以长按左边的图片，保存到相册。</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

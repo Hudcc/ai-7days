@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 天 · 写一条敢发出去的消息｜AI 实战 7 天 · 大字精简版</title>
+  <meta name="description" content="让 AI 帮你写一条消息，你改成敢发的。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="第 3 天 · 写一条敢发出去的消息｜AI 实战 7 天 · 大字精简版">
+  <meta property="og:description" content="让 AI 帮你写一条消息，你改成敢发的。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="第 3 天 · 写一条敢发出去的消息｜AI 实战 7 天 · 大字精简版">
+  <meta name="twitter:description" content="让 AI 帮你写一条消息，你改成敢发的。">
+  <script type="application/json" id="page-data">{"day": 3, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-lite page-lite-day" data-page="lite-day" data-day="3">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header lite-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="lite.html" aria-label="AI 实战 7 天 · 大字精简版首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>大字精简版 · 每天一件小事</small></span>
+      </a>
+      <nav class="site-nav" aria-label="精简版导航">
+        <a href="lite.html#days">7 天目录</a>
+        <a href="next.html">下一站</a>
+        <a href="index.html">完整版</a>
+      </nav>
+      <a class="mobile-days-link" href="lite.html#days">目录</a>
+      <a class="progress-chip" href="lite.html#days" data-lite-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-lite-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-lite-progress-count-wrap hidden><strong data-lite-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="lite-page lite-day" data-lite-day-page="3">
+    <div class="wrap lite-wrap">
+      <nav class="lite-crumb" aria-label="位置">
+        <a href="lite.html">← 回 7 天目录</a>
+        <span>第 3 天 / 共 7 天</span>
+      </nav>
+
+      <header class="lite-day-hero">
+        <p class="lite-eyebrow"><span aria-hidden="true">✳</span> 第 3 天 · 约 8 分钟</p>
+        <h1>写一条敢发出去的消息</h1>
+        <p class="lite-lede">让 AI 帮你写一条消息，你改成敢发的。</p>
+        <p class="lite-outcome"><strong>今天做到：</strong>把一条消息改到敢发出去。</p>
+      </header>
+
+      <section class="lite-block" id="prep" aria-labelledby="lite-prep-title">
+        <h2 class="lite-h2" id="lite-prep-title"><span class="lite-step-no">准备</span>先想好要跟谁说</h2>
+        <ul class="lite-list"><li>想一件要跟人说的正事，比如：请假、换时间、问进度。</li><li>想好要跟谁说、为什么说。</li></ul>
+      </section>
+
+      <section class="lite-block lite-prompt-block" id="prompt" aria-labelledby="lite-prompt-title">
+        <h2 class="lite-h2" id="lite-prompt-title"><span class="lite-step-no">第 1 步</span>把这段话发给 AI</h2>
+        <pre class="lite-prompt-text" id="litePromptText">帮我写一条消息，发给【要说给谁听】。
+要说的事：【一句话说清是什么事】
+我想让对方：【希望对方做什么】
+语气：【正式一点 / 随便一点】
+请写 3 个说法，长短各不一样，让人一眼能看懂。
+不要编我做不到的事，也不要替我保证什么。</pre>
+        <button type="button" class="btn btn--primary btn--lite-xl lite-copy-btn" data-copy-target="#litePromptText">复制这段话</button>
+        <p class="lite-tip">把 3 个【】换成你的情况。</p>
+      </section>
+
+      <section class="lite-block" id="do" aria-labelledby="lite-do-title">
+        <h2 class="lite-h2" id="lite-do-title"><span class="lite-step-no">第 2 步</span>按你的口气改两句</h2>
+        <p class="lite-do">挑一个读着最顺的，再按你自己的口气改两句。改完读一遍：有没有哪句不像你说的？有就删掉重说。</p>
+      </section>
+
+      <section class="lite-block lite-done-block" id="done" aria-labelledby="lite-done-title">
+        <h2 class="lite-h2" id="lite-done-title"><span class="lite-step-no">第 3 步</span>做好了，打个勾</h2>
+        <button type="button" class="btn btn--yellow btn--lite-xl lite-done-btn" data-lite-done="3" aria-pressed="false"><span data-lite-done-label>我做好了 ✓</span></button>
+        <p class="lite-done-note" data-lite-done-note role="status">做到了，就点一下。点错了可以再点一下取消。</p>
+        <div class="lite-next-bar" data-lite-next-bar hidden>
+          <p><strong>今天做好了！</strong></p>
+          <a class="btn btn--primary btn--lite-xl" href="lite-day-4.html">接着做第 4 天 →</a>
+        </div>
+      </section>
+
+      <section class="lite-block" id="note" aria-labelledby="lite-note-title">
+        <h2 class="lite-h2" id="lite-note-title"><span class="lite-step-no">可以写一句</span>最后改了啥</h2>
+        <textarea class="lite-note" data-lite-note="3" rows="3" placeholder="比如：我删掉了「非常感谢您的支持」。" aria-label="最后改了啥"></textarea>
+        <p class="lite-savehint" data-lite-savehint>写完就存好了，不用点保存。</p>
+      </section>
+
+      <details class="lite-extra">
+        <summary><span class="lite-extra-label">课外小知识</span>AI 写的消息，为什么不像你？<span class="lite-extra-arrow" aria-hidden="true">＋</span></summary>
+        <div class="lite-extra-body"><p>AI 会把话说得很漂亮，但不像你平时说话。最后那两句，一定要用自己的口气改。</p></div>
+      </details>
+
+      <nav class="lite-day-nav" aria-label="翻页">
+        <a class="lite-pager-btn" href="lite-day-2.html">← 上一天</a>
+        <a class="lite-pager-btn" href="lite.html">回目录</a>
+        <a class="lite-pager-btn lite-pager-next" href="lite-day-4.html">第 4 天 →</a>
+      </nav>
+      <p class="lite-day-more"><a class="lite-text-link" href="day-3.html">想看更详细的？看这一天的完整版 →</a></p>
+      <div class="lite-font-wrap"><button type="button" class="lite-font-toggle" data-lite-font-toggle aria-pressed="false">字太小？点这里放大</button></div>
+    </div>
+  </main>
+
+  <footer class="site-footer lite-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天 · 大字精简版</p>
+        <p>7 天，每天只做一件小事，照着做就行。全部免费，不用注册。</p>
+      </div>
+      <nav class="footer-nav" aria-label="精简版页脚导航">
+        <a href="lite.html#days">7 天目录</a>
+        <a href="next.html">下一站：Skill 和 Agent</a>
+        <a href="index.html">完整版首页</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>不用登录 · 进度只存本机</strong></p>
+        <p>做好一件，打个勾。进度和笔记只存在这台设备上。</p>
+        <p class="footer-fine">AI 也会说错。要紧的事，请再核对。本站是免费学习材料，不代表任何 AI 厂商。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.4.1 · 大字精简版</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

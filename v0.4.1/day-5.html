@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 05 · 读完一份长文件，问出关键问题｜AI 实战 7 天</title>
+  <meta name="description" content="套餐合约、保险条款、课程资料、研究报告……别让 AI「总结全文」。先告诉它你要拿答案做什么，再要结论、原文出处和该追问的问题。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="DAY 05 · 读完一份长文件，问出关键问题｜AI 实战 7 天">
+  <meta property="og:description" content="套餐合约、保险条款、课程资料、研究报告……别让 AI「总结全文」。先告诉它你要拿答案做什么，再要结论、原文出处和该追问的问题。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAY 05 · 读完一份长文件，问出关键问题｜AI 实战 7 天">
+  <meta name="twitter:description" content="套餐合约、保险条款、课程资料、研究报告……别让 AI「总结全文」。先告诉它你要拿答案做什么，再要结论、原文出处和该追问的问题。">
+  <script type="application/json" id="page-data">{"day": 5, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script type="application/json" id="prompt-data">{"d5-main": {"template": "下面是一份文件。我读它的目的：{{purpose}}。\n\n请基于文件内容回答，只使用文件里明确写到的信息：\n1. 用 5 条以内告诉我最关键的结论；每条都要「原文逐字引用」（有页码就写页码；粘贴文本没有页码就写「无页码」；找不到原文就写「无法定位」）；\n2. 列出文件里我可能忽略、但对我有影响的条款或限制，并说明为什么；每条同样带原文；\n3. 列出 3 个以内「文件没写清楚、需要我去问对方」的问题，写成可以直接发出去的句子；没有就写「没发现明显缺口」；\n4. 先别判断这些条款是否合法或有效——那是律师或官方的事；只告诉我该问谁、该看哪一条。\n\n如果文件没提到我问的内容，请明确说「文件未提及」，不要凭常识补全。\n\n文件正文：\n{{document}}", "presets": [], "vars": [{"key": "purpose", "label": "我读这份文件的目的", "fallback": "【你读这份文件想解决的问题】", "value": "弄清楚这份宽带套餐合约里，月费、合约期、违约金和提前取消是怎么规定的", "blockEmpty": false, "blockLabel": "我读这份文件的目的", "warnEmpty": ""}, {"key": "document", "label": "文件正文（或留空，用上传的附件）", "fallback": "【文件见上传的附件】", "value": "", "blockEmpty": false, "blockLabel": "文件正文（或留空，用上传的附件）", "warnEmpty": "如果你还没把文件上传给 AI，请先把正文粘贴到「文件正文」里。"}]}}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-task" data-page="task" data-day="5">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AI 实战 7 天 · 首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>一份免费的动手练习册</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <a class="mobile-days-link" href="index.html#days">目录</a>
+      <a class="progress-chip" href="day-1.html" data-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-progress-count-wrap hidden><strong data-progress-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="task-page">
+    <article>
+      <header class="task-hero">
+        <div class="wrap">
+          <div class="task-topline">
+            <a class="back-link" href="index.html#days">← 7 天目录</a>
+            <span class="task-index">DAY 05 / 07</span>
+          </div>
+          <div class="task-hero-grid">
+            <div class="task-hero-copy">
+              <p class="kicker"><span class="kicker-star" aria-hidden="true">✳</span> DAY 05 · 长文阅读 · 约 25–30 分钟</p>
+              <h1>读完一份长文件，<br>问出关键问题</h1>
+              <p class="task-lede">套餐合约、保险条款、课程资料、研究报告……别让 AI「总结全文」。先告诉它你要拿答案做什么，再要结论、原文出处和该追问的问题。</p>
+              <div class="use-cases" aria-label="什么时候用得上"><span class="use-cases-label">用得上</span><span class="use-case">宽带 / 手机套餐合约</span><span class="use-case">保险条款、课程资料</span><span class="use-case">一份 10–30 页的公开报告</span></div>
+              <p class="task-principle"><span class="hand">今天的原则</span><span>先给目的，再要结论；每条结论都带原文出处。</span></p>
+            </div>
+            <aside class="outcome-card" aria-label="今天你会带走">
+              <h2>今天你会带走</h2>
+              <p class="outcome-big">最多 5 条有原文依据的结论 + 3 个该拿去问对方的问题。</p>
+              <ul>
+                <li>最多 5 条、带原文引用的结论</li><li>容易忽略的限制和条款</li><li>3 个文件没说清、要追问的问题</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap task-layout">
+        <aside class="task-toc" aria-label="本页目录">
+          <p class="mono">本页目录</p>
+          <a href="#steps">跟着做</a>
+          <a href="#help">AI 救急话</a>
+          <a href="#checklist">自查表</a>
+          <a href="#example">合格样例</a>
+          <a href="#notes">写下成果</a>
+          <a href="#why">为什么这样问</a>
+          <a href="#pitfalls">容易踩的坑</a>
+          <a href="#extra">课外小知识</a>
+          <a href="#stamp">盖章</a>
+          <span class="toc-status" data-task-status>尚未盖章</span>
+          <button class="btn btn--tiny btn--yellow toc-cta" type="button" data-complete-btn>完成并盖章</button>
+          <a class="btn btn--tiny btn--yellow toc-cta" href="day-6.html" data-next-link hidden>继续第 6 天 →</a>
+        </aside>
+        <div class="task-article">
+          <div class="tool-note">
+            <span class="tool-note-icon" aria-hidden="true">✳</span>
+            <p><strong>开始前 30 秒：</strong>用你已有的 AI（DeepSeek、豆包、Kimi、通义千问都行；还没有就先注册一个）。这个站不用注册，下面的提示词能整段复制。 今天要读文件：选一个能上传文档的 AI 更省事；如果合同 / 保单，先去掉能认出人的信息，能不上传原件就不上传。</p>
+          </div>
+          <div class="lite-link-banner">
+            <span>觉得字多、看着累？</span>
+            <a href="lite-day-5.html">看今天的大字精简版 →</a>
+          </div>
+
+          <section class="task-section" id="steps">
+            <h2 class="task-h2"><span class="task-h2-num">01</span>跟着做</h2>
+            <ol class="steps">
+<li class="step">
+  <span class="step-num" aria-hidden="true">1</span>
+  <div class="step-body">
+    <h3>准备文件，先把能认出人的信息去掉</h3>
+    <p>选一份几页到几十页的文件：公开报告、课程 PDF、宽带/手机套餐合约、产品说明书都行。把身份证号、手机号、真实姓名、地址、合同编号、账号等去掉或替换。重要：不要上传别人的文件或客户资料；真实合同、保单先确认能不能外发，能不上传原件就不上传。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">2</span>
+  <div class="step-body">
+    <h3>告诉 AI 你读它的目的</h3>
+    <p>在提示词的「目的」里写清楚你要解决的具体问题。直接上传文件时，「文件正文」那一空不用填，复制时会自动写「文件见上传的附件」；如果没上传，就把正文粘进去。没粘正文、也没上传时，复制会提醒你确认。</p>
+<div class="prompt-card" data-prompt-card data-prompt-id="d5-main">
+  <div class="prompt-head">
+    <span class="prompt-label">主提示词 · 有目的、有出处的精读</span>
+    <button class="copy-btn" type="button" data-copy-prompt>复制提示词</button>
+  </div>
+  <div class="prompt-fields">
+    <div class="field field--wide"><label class="field-label" for="f-d5-main-purpose">我读这份文件的目的</label><textarea id="f-d5-main-purpose" data-var="purpose" rows="4" placeholder="例如：弄清楚这份宽带套餐合约里的月费、合约期、违约金和提前取消" spellcheck="false">弄清楚这份宽带套餐合约里，月费、合约期、违约金和提前取消是怎么规定的</textarea></div><div class="field field--wide"><label class="field-label" for="f-d5-main-document">文件正文（或留空，用上传的附件）</label><textarea id="f-d5-main-document" data-var="document" rows="4" placeholder="在这里粘贴文件正文或开头几页；如果你直接上传了文件，这里不用填，复制时会自动写「文件见上传的附件」" spellcheck="false"></textarea></div>
+    
+  </div>
+  <div class="prompt-preview">
+    <pre data-prompt-text>下面是一份文件。我读它的目的：【你读这份文件想解决的问题】。
+
+请基于文件内容回答，只使用文件里明确写到的信息：
+1. 用 5 条以内告诉我最关键的结论；每条都要「原文逐字引用」（有页码就写页码；粘贴文本没有页码就写「无页码」；找不到原文就写「无法定位」）；
+2. 列出文件里我可能忽略、但对我有影响的条款或限制，并说明为什么；每条同样带原文；
+3. 列出 3 个以内「文件没写清楚、需要我去问对方」的问题，写成可以直接发出去的句子；没有就写「没发现明显缺口」；
+4. 先别判断这些条款是否合法或有效——那是律师或官方的事；只告诉我该问谁、该看哪一条。
+
+如果文件没提到我问的内容，请明确说「文件未提及」，不要凭常识补全。
+
+文件正文：
+【文件见上传的附件】</pre>
+  </div>
+  <p class="prompt-hint">把文件上传给 AI 后，「文件正文」不用填——复制时会自动写「文件见上传的附件」。如果没上传，就把正文粘进去。</p>
+</div>
+<details class="fold" id="help">
+  <summary>
+    <h2 class="fold-title">卡住了？AI 不配合的 7 句救急话</h2>
+    <span class="fold-meta">点开</span>
+  </summary>
+  <div class="fold-body">
+    <ul class="help-list">
+<li><strong>它一口气全讲完了，没等我说「继续」</strong><p>没关系，按编号直接读。想让它停一下，就说：「只讲第 2 点，讲完停下来等我。」</p></li>
+<li><strong>它没按格式 / 没给表格</strong><p>把要求再贴一次，并说：「请严格只输出这个格式，不要加解释。」表格就写「只输出一张表格，列名用……」。</p></li>
+<li><strong>它说「已读完全文」，但答得很泛</strong><p>让它「逐字引用最后一段，并说出总页数 / 总节数」；对不上就分段再问。别问「你读到第几页」。</p></li>
+<li><strong>它给不出原文 / 页码</strong><p>说：「找不到就写『找不到』，不要编。」没有原文的结论不要用。</p></li>
+<li><strong>它只夸自己 / 不肯挑毛病</strong><p>改成：「请找 2 个可能不成立的前提或反例；如果没有，就说明为什么。」</p></li>
+<li><strong>上传失败 / 文件太大</strong><p>只粘目录 + 你最关心的 2–3 页；或者分两次问，再对照结论。</p></li>
+<li><strong>回答太短、太空</strong><p>要它「每个要点后面加一个具体例子或原文引用」；或者让它「只讲第 1 点，讲具体一点」。</p></li>
+    </ul>
+  </div>
+</details>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">3</span>
+  <div class="step-body">
+    <h3>抽查：它有没有真的读全</h3>
+    <p>别问「你读到第几页」——它看不到自己的上下文边界，也可能分不清页码。让它逐字引用最后一段或最后一条，再和你手里的原文对一眼；对不上，就是没读全，分段再问。如果你只粘了前几页，就确认它读到了你粘贴的最后一段。</p>
+<div class="followups"><div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 抽查有没有读到结尾</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">请逐字引用这份文件的最后一段（或最后一条编号），并告诉我总页数 / 总节数。如果你只能看到部分内容，请直接说「我可能没有读到全文」，不要猜。</p>
+</div>
+<div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 挑最没把握的一条引原文</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">挑一条你最没把握、或最影响我决定的结论，把原文完整引出来，并告诉我它在原文哪一段 / 前后文；有页码就写，没有页码就写「无页码」；找不到原文就直接说明。</p>
+</div>
+<div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 对我不利的地方</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">站在我的立场，这份文件里有哪些条款或表述对我不太有利、或者容易被忽略？逐条说明，并标出原文位置。可能是正常条款，不要夸大。</p>
+</div></div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">4</span>
+  <div class="step-body">
+    <h3>回原文抽查，写下要问对方的问题</h3>
+    <p>挑两条你觉得最重要的结论，自己回文件里找一遍。它引不出来，就当没说过。把最关键的 3 个问题存到下面——这比「看完了」更接近真正的读懂。</p>
+  </div>
+</li>
+</ol>
+          </section>
+
+          <div class="after-steps">
+            <p>做完这 4 步了？下一步：把成果写下来、对照自查、盖章。</p>
+            <a class="btn btn--primary" href="#checklist">去自查 → 写下成果 → 盖章</a>
+          </div>
+
+          <div class="checklist-card" id="checklist">
+  <div class="card-head">
+    <h2 class="task-h2">做完后，自己对照一遍</h2>
+    <span class="check-count" data-check-count>0 / 4</span>
+  </div>
+  <p class="check-hint" data-check-hint>4 项都打勾，再往下盖章。每一项都要能指给自己看，不是「差不多」。自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+  <div class="checklist">
+    <label class="check">
+      <input type="checkbox" data-check-index="0">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">每条重要结论都能在原文找到逐字依据</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="1">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我回原文核对了至少 2 处</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="2">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我写下 3 个以内要问对方的问题（文件没写清的）</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="3">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我没有把 AI 当成律师 / 医生 / 理财顾问，也没有让它判断条款是否合法</span>
+    </label>
+  </div>
+</div>
+          <details class="fold example-fold" id="example">
+  <summary>
+    <h2 class="fold-title">做完对照：一份合格样例</h2>
+    <span class="fold-meta">展开看</span>
+  </summary>
+  <div class="fold-body">
+    <p class="example-title">示例：虚构合约原文 + 一份合格的核查摘要</p>
+    <pre class="example-body">【虚构合约原文（仅演示格式）】
+第 1 条 套餐：本套餐月费 129 元/月，合约期 24 个月。
+第 2 条 提前取消：合约期内提前取消的，需支付剩余合约期费用的 30% 作为违约金。
+第 3 条 到期续订：合约到期后，如未主动变更或取消，将按 159 元/月继续计费。
+第 4 条 移机：同一城市内可申请移机一次，是否收费以届时公告为准。
+
+【按第 5 天的格式做出的摘要】
+1. 月费 129 元，合约期 24 个月。
+原文：『本套餐月费 129 元/月，合约期 24 个月』
+2. 提前取消要付「剩余合约期费用的 30%」作为违约金。
+原文：『需支付剩余合约期费用的 30% 作为违约金』
+3. 到期不主动变更，会按 159 元/月继续计费。
+原文：『如未主动变更或取消，将按 159 元/月继续计费』
+4. 可申请移机一次，是否收费没说清。
+原文：『同一城市内可申请移机一次，是否收费以届时公告为准』
+
+要问对方的 3 个问题：
+① 搬家后可以移机吗？移机收不收费？
+② 到期后能不能按 129 元的现价续约？
+③ 违约金能不能按我的剩余月份举个例子算一下？
+
+我核对原文的位置：第 2 条、第 3 条、第 4 条（原文里没有页码，故写「无页码」）。</pre>
+    <p class="example-foot">示例为虚构合约，仅示意格式；真实合约请自己问官方客服或专业人士。</p>
+  </div>
+</details>
+          
+          <div class="note-card" id="notes">
+  <div class="note-head">
+    <h2 class="task-h2">写下：关键结论（带原文出处）+ 要问的问题</h2>
+    <span class="note-status" data-note-status>只保存在本机</span>
+  </div>
+  <textarea data-note rows="9" aria-label="写下：关键结论（带原文出处）+ 要问的问题" placeholder="关键结论（最多 5 条；每条附原文 / 页码）：
+① ……
+原文：『……』
+② ……
+
+我要问对方的 3 个问题：
+① ……
+② ……
+③ ……" spellcheck="false"></textarea>
+</div>
+
+          <details class="fold" id="why">
+            <summary>
+              <h2 class="fold-title">为什么这样问</h2>
+              <span class="fold-meta">3 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <div class="why-list">
+<div class="why-item">
+  <h3>目的决定它找什么</h3>
+  <p>「总结全文」会把重点平均分配；告诉它「我要弄清违约金条款」，它才知道该细看哪里。</p>
+</div>
+<div class="why-item">
+  <h3>原文引用，你才能核对</h3>
+  <p>页码可能是编的；没有原文的结论只能算线索。逐字引文 + 你自己回原文看一眼，才算依据。</p>
+</div>
+<div class="why-item">
+  <h3>让它列「该追问的问题」</h3>
+  <p>它能帮你列候选问题；是不是真没写清楚，要你回原文确认。把问题直接写给对方，比凭感觉签字强。</p>
+</div>
+</div>
+            </div>
+          </details>
+
+          <details class="fold" id="pitfalls">
+            <summary>
+              <h2 class="fold-title">容易踩的坑</h2>
+              <span class="fold-meta">4 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <ul class="pitfall-list">
+<li>「你读到了第几页？」不是有效检查——它可能没读全却答得很像。改用「逐字引用最后一段 / 最后一条 + 总页数」，并自己回原文对一眼。</li>
+<li>页码可能是编的——粘贴文本没有页码，就让它逐字引原文，不要追页码。</li>
+<li>问「这份文件有什么坑」太宽泛，先说你的目的和身份。</li>
+<li>涉及合同、医疗、法律、金额的条款：AI 给的是「找问题清单」，签字或决定前请自己读原文，必要时问专业人士；它也可能把正常条款说成陷阱。</li>
+</ul>
+            </div>
+          </details>
+
+          <details class="fold extra-fold" id="extra">
+            <summary>
+              <h2 class="fold-title">课外小知识</h2>
+              <span class="fold-meta">1 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <h3>为什么非要一字不改地抄？</h3>
+              <p>换成自己的话，就容易变味。要紧的话，要看原句。</p>
+            </div>
+          </details>
+
+          <section class="complete-panel" id="stamp" aria-labelledby="stamp-title">
+  <div class="complete-idle" data-complete-idle>
+    <p class="eyebrow">最后一步</p>
+    <h2 id="stamp-title">这一天，做完了吗？</h2>
+    <p>4 项自查都打上勾、把成果写进上面，再点这里给自己盖个章。想再改改也没关系——以后随时可以回来。</p>
+    <button class="btn btn--yellow" type="button" data-complete-btn>完成第 5 天，盖章 <span aria-hidden="true">✓</span></button>
+    <p class="complete-fine">建议 4 项自查都勾上；有特殊情况也可以跳过。盖章只保存在这台设备上。</p>
+  </div>
+  <div class="complete-done" data-complete-done hidden>
+    <div class="done-layout">
+      <div class="stamp-seal" aria-hidden="true"><span class="stamp-seal-word">已盖章</span><span class="stamp-seal-day">DAY 05</span></div>
+      <div class="done-copy">
+        <p class="eyebrow">已盖章</p>
+        <h2>第 5 天，完成。</h2>
+        <p>今天的笔记已保存在这台设备上。明天见——第 6 天：把想法变成一份能拿出手的汇报大纲。也可以先去「我的成果册」看看。</p>
+        <div class="done-actions">
+          <a class="btn btn--yellow" href="day-6.html">继续第 6 天：汇报 →</a>
+          <button class="btn btn--ghost-light" type="button" data-open-share>生成进度卡</button>
+          <a class="btn btn--ghost-light" href="portfolio.html">我的成果册</a>
+        </div>
+        <p class="done-quiet"><a href="index.html#days">回到 7 天目录</a><span>·</span><button type="button" class="link-quiet" data-undo-complete>撤销这一天的盖章</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+          <nav class="pager" aria-label="上一天 / 下一天">
+<a class="pager-link" href="day-4.html"><span class="pager-label">← 上一天 · DAY 04</span><span class="pager-title">让 AI 帮你做选择，而不是替你做决定</span></a>
+<a class="pager-link pager-link--next" href="day-6.html"><span class="pager-label">下一天 · DAY 06 →</span><span class="pager-title">把想法变成一份能拿出手的汇报大纲</span></a>
+</nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-day">DAY 05 · 长文</span>
+      <span class="mobile-bar-note" data-bar-note>自查 0 / 4</span>
+    </div>
+    <button class="btn btn--yellow btn--tiny" type="button" data-bar-btn>先看步骤</button>
+    <a class="btn btn--yellow btn--tiny" href="day-6.html" data-next-link hidden>继续第 6 天 →</a>
+  </div>
+  <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+    <div class="stamp-big"><span class="stamp-big-day">DAY 05</span><span class="stamp-big-word">已盖章</span></div>
+    <p class="stamp-overlay-note">第 5 天 · 完成，干得漂亮</p>
+  </div>
+  
+  <div class="gate-dialog" id="gateDialog" hidden>
+    <div class="gate-backdrop" data-gate-cancel></div>
+    <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <p class="mono">还差一点</p>
+      <h2 id="gate-title">还有 <span data-gate-count>2</span> 项自查没勾</h2>
+      <p data-gate-text>还有 2 项自查没勾。建议回去补完；如果确实有特殊情况，也可以仍然盖章。</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" data-gate-cancel>回去补勾</button>
+        <button class="btn" type="button" data-gate-proceed>仍然盖章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天</p>
+        <p>一份免费的动手练习册：7 天 7 张任务卡，每天 15–30 分钟，用 AI 做完 7 件真事。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="finish.html">结业挑战</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="feedback.html">写反馈 / 找作者</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>免登录 · 进度只存本机</strong></p>
+        <p>7 天 7 张卡，全部免费；进度和笔记只保存在这台设备的浏览器里。</p>
+        <p class="footer-fine">本站是独立制作的免费学习材料，不代表任何 AI 厂商。AI 输出可能有误，重要信息请核实。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.4.1 · 7 天 · 7 张卡</span>
+    </div>
+  </footer>
+
+  <div id="share" aria-hidden="true"></div>
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close" type="button" data-close-share aria-label="关闭">×</button>
+      <div class="share-preview">
+        <img id="shareImage" alt="我的 7 天进度卡预览" width="1080" height="1350">
+        <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="share-actions">
+        <p class="mono">我的进度卡</p>
+        <h2 id="shareTitle">我的 7 天进度卡</h2>
+        <p data-share-copy>把这张图发到朋友圈或小红书，告诉朋友你已经做到哪一天了。</p>
+        <button class="btn btn--primary" type="button" id="downloadShare">保存图片并复制文案</button>
+        <button class="btn" type="button" id="copyShareText">只复制文案（含网址）</button>
+        <p class="share-tip" data-share-hint>手机上也可以长按左边的图片，保存到相册。</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

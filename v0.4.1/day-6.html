@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 06 · 把想法变成一份能拿出手的汇报大纲｜AI 实战 7 天</title>
+  <meta name="description" content="课堂分享、周会同步、项目提案。别让 AI 直接写「完整 PPT 文案」，先定听众和你自己的结论，再让它排出一份有重点、能删减的大纲。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="DAY 06 · 把想法变成一份能拿出手的汇报大纲｜AI 实战 7 天">
+  <meta property="og:description" content="课堂分享、周会同步、项目提案。别让 AI 直接写「完整 PPT 文案」，先定听众和你自己的结论，再让它排出一份有重点、能删减的大纲。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAY 06 · 把想法变成一份能拿出手的汇报大纲｜AI 实战 7 天">
+  <meta name="twitter:description" content="课堂分享、周会同步、项目提案。别让 AI 直接写「完整 PPT 文案」，先定听众和你自己的结论，再让它排出一份有重点、能删减的大纲。">
+  <script type="application/json" id="page-data">{"day": 6, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script type="application/json" id="prompt-data">{"d6-main": {"template": "请帮我设计一份汇报 / PPT 的大纲。\n主题：{{topic}}\n听众：{{audience}}\n听众现在可能怎么看 / 最可能反对什么：{{audience_view}}\n时长：{{duration}}\n讲完我希望听众记住或去做：{{goal}}\n我的一句话核心结论（先自己写的，请不要改变我的意思）：{{conclusion}}\n\n请按「结论先行」来设计：\n1. 围绕我的一句话结论搭大纲；如果你认为这个结论站不住，请先指出问题再给建议，不要偷偷换成你的结论；\n2. 页数按 0.7–1 页/分钟、另留 2 分钟提问来算（5 分钟 → 3–4 页；8 分钟 → 4–6 页）。每页包含：一句观点式标题、3 个要点、1 个例子或数据、1 句口头讲解提示；\n3. 没有可靠来源的数据、案例、人名，请写成【待补真实数据：应查____】，不要编造具体数字或案例；\n4. 标出如果时间不够，可以删掉哪 1–2 页及理由；\n5. 最后列出 3 个听众可能问我的问题，并给出简短回答思路。\n\n不要写空话，不要堆形容词；每页只有一个中心意思。", "presets": [{"label": "分享：我用 AI 做成的一件事", "values": {"topic": "一次 5 分钟的分享：我最近用 AI 做成的一件事", "audience": "没怎么用过 AI 的同事或同学", "audience_view": "觉得 AI 不靠谱，或者觉得跟自己没关系", "duration": "5 分钟", "goal": "让听众记住这 3 个方法，愿意试其中一个", "conclusion": "把问题问清楚、把结果核对一遍，普通人也能用 AI 做成一件真事。"}}, {"label": "周会同步：项目进展与风险", "values": {"topic": "周会同步：本周项目进展与下周风险", "audience": "部门同事和直属领导", "audience_view": "只想听结论，以及需要他们配合的事", "duration": "5 分钟", "goal": "让同事知道下周要交付什么、需要他们配合什么", "conclusion": "本周核心进度已按时完成，下周的关键风险是供应商交付延迟，需要采购同事周三前确认。"}}, {"label": "课堂分享：小组调研发现", "values": {"topic": "课堂分享：我们小组的校园调研发现", "audience": "任课老师和同学", "audience_view": "觉得结论是常识，或者怀疑样本太少", "duration": "8 分钟", "goal": "让听众记住 3 个发现，并知道数据来源和局限", "conclusion": "我们访谈的 30 位同学里，最常见的困扰不是不会用工具，而是不知道怎么把问题问清楚。"}}], "vars": [{"key": "topic", "label": "主题", "fallback": "【汇报主题】", "value": "一次 5 分钟的分享：我最近用 AI 做成的一件事", "blockEmpty": false, "blockLabel": "主题", "warnEmpty": ""}, {"key": "audience", "label": "听众", "fallback": "【听众是谁】", "value": "没怎么用过 AI 的同事或同学", "blockEmpty": false, "blockLabel": "听众", "warnEmpty": ""}, {"key": "audience_view", "label": "听众现在怎么看 / 最可能反对什么", "fallback": "【听众可能的看法或反对意见】", "value": "觉得 AI 不靠谱，或者觉得跟自己没关系", "blockEmpty": false, "blockLabel": "听众现在怎么看 / 最可能反对什么", "warnEmpty": ""}, {"key": "duration", "label": "时长", "fallback": "【时长】", "value": "5 分钟", "blockEmpty": false, "blockLabel": "时长", "warnEmpty": ""}, {"key": "goal", "label": "讲完希望听众记住 / 去做", "fallback": "【你希望听众记住或去做的事】", "value": "让听众记住这 3 个方法，愿意试其中一个", "blockEmpty": false, "blockLabel": "讲完希望听众记住 / 去做", "warnEmpty": ""}, {"key": "conclusion", "label": "我的一句话核心结论（先自己写）", "fallback": "【你自己的一句话核心结论】", "value": "把问题问清楚、把结果核对一遍，普通人也能用 AI 做成一件真事。", "blockEmpty": false, "blockLabel": "我的一句话核心结论（先自己写）", "warnEmpty": ""}]}}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-task" data-page="task" data-day="6">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AI 实战 7 天 · 首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>一份免费的动手练习册</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <a class="mobile-days-link" href="index.html#days">目录</a>
+      <a class="progress-chip" href="day-1.html" data-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-progress-count-wrap hidden><strong data-progress-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="task-page">
+    <article>
+      <header class="task-hero">
+        <div class="wrap">
+          <div class="task-topline">
+            <a class="back-link" href="index.html#days">← 7 天目录</a>
+            <span class="task-index">DAY 06 / 07</span>
+          </div>
+          <div class="task-hero-grid">
+            <div class="task-hero-copy">
+              <p class="kicker"><span class="kicker-star" aria-hidden="true">✳</span> DAY 06 · 结构化输出 · 约 20 分钟</p>
+              <h1>把想法变成<br>一份能拿出手的汇报大纲</h1>
+              <p class="task-lede">课堂分享、周会同步、项目提案。别让 AI 直接写「完整 PPT 文案」，先定听众和你自己的结论，再让它排出一份有重点、能删减的大纲。</p>
+              <div class="use-cases" aria-label="什么时候用得上"><span class="use-cases-label">用得上</span><span class="use-case">周会同步 / 项目提案</span><span class="use-case">课堂分享 / 小组汇报</span><span class="use-case">把你最近做成的一件事讲清楚</span></div>
+              <p class="task-principle"><span class="hand">今天的原则</span><span>先定听众和结论，再排大纲；最后让 AI 当最挑剔的听众。</span></p>
+            </div>
+            <aside class="outcome-card" aria-label="今天你会带走">
+              <h2>今天你会带走</h2>
+              <p class="outcome-big">一份按你的时长算出来的汇报大纲（5 分钟 → 3–4 页）：每页一句结论、3 个要点、1 个例子或数据。</p>
+              <ul>
+                <li>一句话核心结论（你自己先写）</li><li>页数按 0.7–1 页/分钟算（5 分钟 → 3–4 页）</li><li>时间不够时该删哪 1–2 页</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap task-layout">
+        <aside class="task-toc" aria-label="本页目录">
+          <p class="mono">本页目录</p>
+          <a href="#steps">跟着做</a>
+          <a href="#help">AI 救急话</a>
+          <a href="#checklist">自查表</a>
+          <a href="#example">合格样例</a>
+          <a href="#notes">写下成果</a>
+          <a href="#why">为什么这样问</a>
+          <a href="#pitfalls">容易踩的坑</a>
+          <a href="#extra">课外小知识</a>
+          <a href="#stamp">盖章</a>
+          <span class="toc-status" data-task-status>尚未盖章</span>
+          <button class="btn btn--tiny btn--yellow toc-cta" type="button" data-complete-btn>完成并盖章</button>
+          <a class="btn btn--tiny btn--yellow toc-cta" href="day-7.html" data-next-link hidden>继续第 7 天 →</a>
+        </aside>
+        <div class="task-article">
+          <div class="tool-note">
+            <span class="tool-note-icon" aria-hidden="true">✳</span>
+            <p><strong>开始前 30 秒：</strong>用你已有的 AI（DeepSeek、豆包、Kimi、通义千问都行；还没有就先注册一个）。这个站不用注册，下面的提示词能整段复制。</p>
+          </div>
+          <div class="lite-link-banner">
+            <span>觉得字多、看着累？</span>
+            <a href="lite-day-6.html">看今天的大字精简版 →</a>
+          </div>
+
+          <section class="task-section" id="steps">
+            <h2 class="task-h2"><span class="task-h2-num">01</span>跟着做</h2>
+            <ol class="steps">
+<li class="step">
+  <span class="step-num" aria-hidden="true">1</span>
+  <div class="step-body">
+    <h3>先想清楚：听众、时长、目的，还有你自己的结论</h3>
+    <p>讲给谁听？听众现在可能怎么看、最可能反对什么？多长时间？讲完你希望他们记住什么、去做什么？还有最重要的一句：**你自己的一句话结论**，先写下来——别让 AI 替你定。它要是觉得站不住，可以指出问题，但不能偷偷换成它的结论。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">2</span>
+  <div class="step-body">
+    <h3>让 AI 围绕你的结论排大纲</h3>
+    <p>如果主题还没定，可以用你最近做成的一件事来试：比如「我最近用 AI 做成的一件事」。页数不是死的：按「0.7–1 页/分钟、另留 2 分钟提问」来算，5 分钟就是 3–4 页。</p>
+<div class="prompt-card" data-prompt-card data-prompt-id="d6-main">
+  <div class="prompt-head">
+    <span class="prompt-label">主提示词 · 围绕你的结论，结论先行的大纲</span>
+    <button class="copy-btn" type="button" data-copy-prompt>复制提示词</button>
+  </div>
+  <div class="prompt-fields">
+    <div class="field field--wide"><label class="field-label" for="f-d6-main-topic">主题</label><input id="f-d6-main-topic" type="text" data-var="topic" value="一次 5 分钟的分享：我最近用 AI 做成的一件事" placeholder="例如：周会同步 / 课堂分享 / 项目提案" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d6-main-audience">听众</label><input id="f-d6-main-audience" type="text" data-var="audience" value="没怎么用过 AI 的同事或同学" placeholder="例如：不懂技术的部门同事" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d6-main-audience_view">听众现在怎么看 / 最可能反对什么</label><input id="f-d6-main-audience_view" type="text" data-var="audience_view" value="觉得 AI 不靠谱，或者觉得跟自己没关系" placeholder="例如：觉得这事跟我没关系 / 担心是噱头" autocomplete="off" spellcheck="false"></div><div class="field"><label class="field-label" for="f-d6-main-duration">时长</label><input id="f-d6-main-duration" type="text" data-var="duration" value="5 分钟" placeholder="例如：8 分钟" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d6-main-goal">讲完希望听众记住 / 去做</label><input id="f-d6-main-goal" type="text" data-var="goal" value="让听众记住这 3 个方法，愿意试其中一个" placeholder="例如：让听众记住我们的 3 个发现" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d6-main-conclusion">我的一句话核心结论（先自己写）</label><textarea id="f-d6-main-conclusion" data-var="conclusion" rows="4" placeholder="先自己写一句；例如：这次调整不是为了省钱，而是为了把交付时间缩短一周" spellcheck="false">把问题问清楚、把结果核对一遍，普通人也能用 AI 做成一件真事。</textarea></div>
+    <div class="presets" role="group" aria-label="整段套用示例场景"><span class="presets-label">没想好？整段套用示例：</span><button type="button" class="chip preset-chip" data-preset="0">分享：我用 AI 做成的一件事</button><button type="button" class="chip preset-chip" data-preset="1">周会同步：项目进展与风险</button><button type="button" class="chip preset-chip" data-preset="2">课堂分享：小组调研发现</button></div>
+  </div>
+  <div class="prompt-preview">
+    <pre data-prompt-text>请帮我设计一份汇报 / PPT 的大纲。
+主题：【汇报主题】
+听众：【听众是谁】
+听众现在可能怎么看 / 最可能反对什么：【听众可能的看法或反对意见】
+时长：【时长】
+讲完我希望听众记住或去做：【你希望听众记住或去做的事】
+我的一句话核心结论（先自己写的，请不要改变我的意思）：【你自己的一句话核心结论】
+
+请按「结论先行」来设计：
+1. 围绕我的一句话结论搭大纲；如果你认为这个结论站不住，请先指出问题再给建议，不要偷偷换成你的结论；
+2. 页数按 0.7–1 页/分钟、另留 2 分钟提问来算（5 分钟 → 3–4 页；8 分钟 → 4–6 页）。每页包含：一句观点式标题、3 个要点、1 个例子或数据、1 句口头讲解提示；
+3. 没有可靠来源的数据、案例、人名，请写成【待补真实数据：应查____】，不要编造具体数字或案例；
+4. 标出如果时间不够，可以删掉哪 1–2 页及理由；
+5. 最后列出 3 个听众可能问我的问题，并给出简短回答思路。
+
+不要写空话，不要堆形容词；每页只有一个中心意思。</pre>
+  </div>
+  <p class="prompt-hint">至少把「我的一句话核心结论」改成你自己的；其余示例也可以直接改。</p>
+</div>
+<details class="fold" id="help">
+  <summary>
+    <h2 class="fold-title">卡住了？AI 不配合的 7 句救急话</h2>
+    <span class="fold-meta">点开</span>
+  </summary>
+  <div class="fold-body">
+    <ul class="help-list">
+<li><strong>它一口气全讲完了，没等我说「继续」</strong><p>没关系，按编号直接读。想让它停一下，就说：「只讲第 2 点，讲完停下来等我。」</p></li>
+<li><strong>它没按格式 / 没给表格</strong><p>把要求再贴一次，并说：「请严格只输出这个格式，不要加解释。」表格就写「只输出一张表格，列名用……」。</p></li>
+<li><strong>它说「已读完全文」，但答得很泛</strong><p>让它「逐字引用最后一段，并说出总页数 / 总节数」；对不上就分段再问。别问「你读到第几页」。</p></li>
+<li><strong>它给不出原文 / 页码</strong><p>说：「找不到就写『找不到』，不要编。」没有原文的结论不要用。</p></li>
+<li><strong>它只夸自己 / 不肯挑毛病</strong><p>改成：「请找 2 个可能不成立的前提或反例；如果没有，就说明为什么。」</p></li>
+<li><strong>上传失败 / 文件太大</strong><p>只粘目录 + 你最关心的 2–3 页；或者分两次问，再对照结论。</p></li>
+<li><strong>回答太短、太空</strong><p>要它「每个要点后面加一个具体例子或原文引用」；或者让它「只讲第 1 点，讲具体一点」。</p></li>
+    </ul>
+  </div>
+</details>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">3</span>
+  <div class="step-body">
+    <h3>让它扮演最挑剔的听众</h3>
+    <p>大纲出来只是初稿。让 AI 站在台下挑毛病，再让它把最弱的地方改掉。</p>
+<div class="followups"><div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 最挑剔的听众</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">假设你是台下的听众里最挑剔的那位：我会在哪一页走神或质疑？请指出最弱的 3 页，并给出具体的修改建议。</p>
+</div>
+<div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 修掉重复和空话</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">请检查整份大纲：哪两页在说同一件事？哪些句子是空话、可以删掉？把重复和空话改成具体的观点或例子。</p>
+</div></div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">4</span>
+  <div class="step-body">
+    <h3>把大纲变成你的，计时排练一遍</h3>
+    <p>把数据、例子换成你自己核过的；每页标题写成一句结论。按你的语速计时排练，留 2 分钟提问——时间不够就按它给的优先级删页。最后把完整大纲存到下面。</p>
+  </div>
+</li>
+</ol>
+          </section>
+
+          <div class="after-steps">
+            <p>做完这 4 步了？下一步：把成果写下来、对照自查、盖章。</p>
+            <a class="btn btn--primary" href="#checklist">去自查 → 写下成果 → 盖章</a>
+          </div>
+
+          <div class="checklist-card" id="checklist">
+  <div class="card-head">
+    <h2 class="task-h2">做完后，自己对照一遍</h2>
+    <span class="check-count" data-check-count>0 / 4</span>
+  </div>
+  <p class="check-hint" data-check-hint>4 项都打勾，再往下盖章。每一项都要能指给自己看，不是「差不多」。自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+  <div class="checklist">
+    <label class="check">
+      <input type="checkbox" data-check-index="0">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">每页标题本身就是一句结论，且围绕我先写的那句话</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="1">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">只读每页标题，能读出一条完整的故事线</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="2">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">外部数据 / 案例有来源；个人例子写清是你自己的经历；没有来源的标【待补真实数据】或删掉</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="3">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我计时排练过，实际用时 ≤ 时长 − 2 分钟</span>
+    </label>
+  </div>
+</div>
+          <details class="fold example-fold" id="example">
+  <summary>
+    <h2 class="fold-title">做完对照：一份合格样例</h2>
+    <span class="fold-meta">展开看</span>
+  </summary>
+  <div class="fold-body">
+    <p class="example-title">示例：一份 5 分钟的分享大纲（3 页，完整）</p>
+    <pre class="example-body">主题：我最近用 AI 做成的一件事——把 10 页的宽带合约读明白了
+我的核心结论：把问题问清楚、把结果核对一遍，普通人也能用 AI 做成一件真事。
+时长：5 分钟 → 3–4 页
+
+第 1 页｜一份 10 页的合约，我原来只想搜「违约金」
+· 结果：搜到一堆碎片，越看越慌
+· 转机：先告诉 AI 我读它的目的——月费、合约期、违约金、提前取消
+· 口头提示：可以先问听众「你上次认真读完一份合约是什么时候？」
+
+第 2 页｜我多做的两步：给目的 + 要原文
+· 没只说「总结一下」，而是给了目的和结构
+· 让它每条结论都逐字引原文，找不到就写「无法定位」
+· 口头提示：展示一条「原文：『……』」的例子
+
+第 3 页｜我核对了什么，还不敢确定什么
+· 查了合约原文第 2–4 条，确认 3 条结论
+· 移机是否收费原文没写清，列进了「要问客服的 3 个问题」
+· 口头提示：强调「AI 给的只是找问题的清单，不是法律意见」
+
+如果时间不够，先删第 1 页的互动提问和第 2 页的第二个例子；保留三页标题。</pre>
+    <p class="example-foot">示例为示意；用你自己真实做成的一件事替换，数据要能说出来源。</p>
+  </div>
+</details>
+          
+          <div class="note-card" id="notes">
+  <div class="note-head">
+    <h2 class="task-h2">写下：完整汇报大纲</h2>
+    <span class="note-status" data-note-status>只保存在本机</span>
+  </div>
+  <textarea data-note rows="9" aria-label="写下：完整汇报大纲" placeholder="我的核心结论：……
+
+第 1 页｜观点式标题：……
+3 个要点：……
+例子 / 数据：……
+口头提示：……
+
+第 2 页｜……" spellcheck="false"></textarea>
+</div>
+
+          <details class="fold" id="why">
+            <summary>
+              <h2 class="fold-title">为什么这样问</h2>
+              <span class="fold-meta">3 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <div class="why-list">
+<div class="why-item">
+  <h3>结论先行，而且结论是你自己的</h3>
+  <p>听众先记住的是你的结论，不是你找资料的过程。先写下自己的结论，再让 AI 围绕它搭结构——否则你练到的是「让 AI 替你定结论」。</p>
+</div>
+<div class="why-item">
+  <h3>每页只讲一件事</h3>
+  <p>一页一个大意，听众才不会迷路；每页标题写「观点」而不是「背景 / 现状」。</p>
+</div>
+<div class="why-item">
+  <h3>「时间不够删哪两页」</h3>
+  <p>逼 AI 和你一起排优先级。写的时候就想着怎么删，汇报时才不会超时。</p>
+</div>
+</div>
+            </div>
+          </details>
+
+          <details class="fold" id="pitfalls">
+            <summary>
+              <h2 class="fold-title">容易踩的坑</h2>
+              <span class="fold-meta">4 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <ul class="pitfall-list">
+<li>直接让 AI 写「完整 PPT 文字稿」——最容易得到满屏正确的废话。</li>
+<li>大纲里的数字、案例可能是编的——没有可靠来源就写【待补真实数据】，自己能找到来源的才留。</li>
+<li>把 AI 代写的整份作业交上去——先看课程 / 单位对 AI 使用的规定，按需标注 AI 辅助；内容你自己负责。</li>
+<li>页数 / 时长爆掉——按 0.7–1 页/分钟估算，另留 2 分钟提问；时间不够先删它标的 1–2 页。</li>
+</ul>
+            </div>
+          </details>
+
+          <details class="fold extra-fold" id="extra">
+            <summary>
+              <h2 class="fold-title">课外小知识</h2>
+              <span class="fold-meta">1 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <h3>为什么不直接让它替我写？</h3>
+              <p>大纲是给你自己看的，不是交上去的作文。照着它讲一遍，比只看不做有用。</p>
+            </div>
+          </details>
+
+          <section class="complete-panel" id="stamp" aria-labelledby="stamp-title">
+  <div class="complete-idle" data-complete-idle>
+    <p class="eyebrow">最后一步</p>
+    <h2 id="stamp-title">这一天，做完了吗？</h2>
+    <p>4 项自查都打上勾、把成果写进上面，再点这里给自己盖个章。想再改改也没关系——以后随时可以回来。</p>
+    <button class="btn btn--yellow" type="button" data-complete-btn>完成第 6 天，盖章 <span aria-hidden="true">✓</span></button>
+    <p class="complete-fine">建议 4 项自查都勾上；有特殊情况也可以跳过。盖章只保存在这台设备上。</p>
+  </div>
+  <div class="complete-done" data-complete-done hidden>
+    <div class="done-layout">
+      <div class="stamp-seal" aria-hidden="true"><span class="stamp-seal-word">已盖章</span><span class="stamp-seal-day">DAY 06</span></div>
+      <div class="done-copy">
+        <p class="eyebrow">已盖章</p>
+        <h2>第 6 天，完成。</h2>
+        <p>今天的笔记已保存在这台设备上。明天见——第 7 天：让 AI 的答案过一遍「质检」。也可以先去「我的成果册」看看。</p>
+        <div class="done-actions">
+          <a class="btn btn--yellow" href="day-7.html">继续第 7 天：验证 →</a>
+          <button class="btn btn--ghost-light" type="button" data-open-share>生成进度卡</button>
+          <a class="btn btn--ghost-light" href="portfolio.html">我的成果册</a>
+        </div>
+        <p class="done-quiet"><a href="index.html#days">回到 7 天目录</a><span>·</span><button type="button" class="link-quiet" data-undo-complete>撤销这一天的盖章</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+          <nav class="pager" aria-label="上一天 / 下一天">
+<a class="pager-link" href="day-5.html"><span class="pager-label">← 上一天 · DAY 05</span><span class="pager-title">读完一份长文件，问出关键问题</span></a>
+<a class="pager-link pager-link--next" href="day-7.html"><span class="pager-label">下一天 · DAY 07 →</span><span class="pager-title">让 AI 的答案过一遍「质检」</span></a>
+</nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-day">DAY 06 · 汇报</span>
+      <span class="mobile-bar-note" data-bar-note>自查 0 / 4</span>
+    </div>
+    <button class="btn btn--yellow btn--tiny" type="button" data-bar-btn>先看步骤</button>
+    <a class="btn btn--yellow btn--tiny" href="day-7.html" data-next-link hidden>继续第 7 天 →</a>
+  </div>
+  <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+    <div class="stamp-big"><span class="stamp-big-day">DAY 06</span><span class="stamp-big-word">已盖章</span></div>
+    <p class="stamp-overlay-note">第 6 天 · 完成，干得漂亮</p>
+  </div>
+  
+  <div class="gate-dialog" id="gateDialog" hidden>
+    <div class="gate-backdrop" data-gate-cancel></div>
+    <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <p class="mono">还差一点</p>
+      <h2 id="gate-title">还有 <span data-gate-count>2</span> 项自查没勾</h2>
+      <p data-gate-text>还有 2 项自查没勾。建议回去补完；如果确实有特殊情况，也可以仍然盖章。</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" data-gate-cancel>回去补勾</button>
+        <button class="btn" type="button" data-gate-proceed>仍然盖章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天</p>
+        <p>一份免费的动手练习册：7 天 7 张任务卡，每天 15–30 分钟，用 AI 做完 7 件真事。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="finish.html">结业挑战</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="feedback.html">写反馈 / 找作者</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>免登录 · 进度只存本机</strong></p>
+        <p>7 天 7 张卡，全部免费；进度和笔记只保存在这台设备的浏览器里。</p>
+        <p class="footer-fine">本站是独立制作的免费学习材料，不代表任何 AI 厂商。AI 输出可能有误，重要信息请核实。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.4.1 · 7 天 · 7 张卡</span>
+    </div>
+  </footer>
+
+  <div id="share" aria-hidden="true"></div>
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close" type="button" data-close-share aria-label="关闭">×</button>
+      <div class="share-preview">
+        <img id="shareImage" alt="我的 7 天进度卡预览" width="1080" height="1350">
+        <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="share-actions">
+        <p class="mono">我的进度卡</p>
+        <h2 id="shareTitle">我的 7 天进度卡</h2>
+        <p data-share-copy>把这张图发到朋友圈或小红书，告诉朋友你已经做到哪一天了。</p>
+        <button class="btn btn--primary" type="button" id="downloadShare">保存图片并复制文案</button>
+        <button class="btn" type="button" id="copyShareText">只复制文案（含网址）</button>
+        <p class="share-tip" data-share-hint>手机上也可以长按左边的图片，保存到相册。</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
