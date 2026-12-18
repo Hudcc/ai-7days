@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 02 · 把杂乱资料，变成一页摘要｜AI 实战 7 天</title>
+  <meta name="description" content="收藏了很多文章，真要用时还是翻半天；群里一条长通知，看完不知道重点。今天把 1–3 页材料交给 AI，但带上你的用途和格式，让它交出一页能直接转发的摘要。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="DAY 02 · 把杂乱资料，变成一页摘要｜AI 实战 7 天">
+  <meta property="og:description" content="收藏了很多文章，真要用时还是翻半天；群里一条长通知，看完不知道重点。今天把 1–3 页材料交给 AI，但带上你的用途和格式，让它交出一页能直接转发的摘要。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAY 02 · 把杂乱资料，变成一页摘要｜AI 实战 7 天">
+  <meta name="twitter:description" content="收藏了很多文章，真要用时还是翻半天；群里一条长通知，看完不知道重点。今天把 1–3 页材料交给 AI，但带上你的用途和格式，让它交出一页能直接转发的摘要。">
+  <script type="application/json" id="page-data">{"day": 2, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script type="application/json" id="prompt-data">{"d2-main": {"template": "请根据我提供的材料，帮我整理一页摘要。我要用这份摘要：{{purpose}}；读者是：{{reader}}。\n\n材料如下：\n{{material}}\n\n请严格按下面的格式输出，并且只使用材料里出现的信息：\n1. 一句话结论（不超过 40 字）。材料没有明确结论时，写「材料未给出明确结论」。\n2. 关键要点 3～5 条：每条先用不超过 25 字说清一个要点；另起一行写「原文：『……』」，逐字引用依据（不超过 60 字，不改写、不缩写）。原文没有直接对应的句子，就写「原文未直接支持」，不要凑引用。\n3. 材料明确写出的下一步待办（带原句）；没有就写「材料未明确」。\n4. 我的建议下一步（标明是建议，不是原文）1～3 条。\n5. 需要我核实或补充的疑点 1～3 条。\n\n如果材料里找不到你要写的信息，直接写「材料未提到」，不要猜。", "vars": [{"key": "purpose", "label": "这份摘要的用途", "fallback": "【用途，例如：向同事汇报】", "value": "向没看过材料的家人说明怎么预约"}, {"key": "reader", "label": "给谁看", "fallback": "【读者，例如：部门负责人】", "value": "家里的长辈"}, {"key": "material", "label": "材料全文（粘贴到这里）", "fallback": "【把材料全文粘贴到这里；如果你已把文件上传给 AI，请删掉「材料如下」和这一行】", "value": ""}]}}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-task" data-page="task" data-day="2">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AI 实战 7 天 · 首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>一份免费的动手练习册</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">60 秒试吃</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <a class="mobile-days-link" href="index.html#days">7 天目录</a>
+      <a class="progress-chip" href="day-1.html" data-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-progress-count-wrap hidden><strong data-progress-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="task-page">
+    <article>
+      <header class="task-hero">
+        <div class="wrap">
+          <div class="task-topline">
+            <a class="back-link" href="index.html#days">← 7 天目录</a>
+            <span class="task-index">DAY 02 / 07</span>
+          </div>
+          <div class="task-hero-grid">
+            <div class="task-hero-copy">
+              <p class="kicker"><span class="kicker-star" aria-hidden="true">✳</span> DAY 02 · 信息整理 · 约 20 分钟</p>
+              <h1>把杂乱资料，<br>变成一页摘要</h1>
+              <p class="task-lede">收藏了很多文章，真要用时还是翻半天；群里一条长通知，看完不知道重点。今天把 1–3 页材料交给 AI，但带上你的用途和格式，让它交出一页能直接转发的摘要。</p>
+              <div class="use-cases" aria-label="什么时候用得上"><span class="use-cases-label">用得上</span><span class="use-case">群里的长通知</span><span class="use-case">会议记录 / 课程资料</span><span class="use-case">一篇很长的文章或报告</span></div>
+              <p class="task-principle"><span class="hand">今天的原则</span><span>只给材料，不如给结构；只给结论，不如标出处。</span></p>
+            </div>
+            <aside class="outcome-card" aria-label="今天你会带走">
+              <p class="mono-light">今天你会带走</p>
+              <h2>做完之后，你手里会有</h2>
+              <p class="outcome-big">一页能直接发给别人看的摘要：结论、要点（带原文引用）、疑点、待办，结论和要点都能溯源。</p>
+              <ul>
+                <li>一句话结论（40 字以内）</li><li>3～5 条要点，每条都附原文引用</li><li>疑点与下一步，一眼看清</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap task-layout">
+        <aside class="task-toc" aria-label="本页目录">
+          <p class="mono">本页目录</p>
+          <a href="#steps">跟着做</a>
+          <a href="#checklist">自查表</a>
+          <a href="#example">合格样例</a>
+          <a href="#notes">写下成果</a>
+          <a href="#stamp">盖章</a>
+          <a href="#why">为什么这样问</a>
+          <a href="#pitfalls">容易踩的坑</a>
+          <a href="#help">AI 救急话</a>
+          <span class="toc-status" data-task-status>尚未盖章</span>
+          <button class="btn btn--tiny btn--yellow toc-cta" type="button" data-complete-btn>完成并盖章</button>
+          <a class="btn btn--tiny btn--yellow toc-cta" href="day-3.html" data-next-link hidden>继续第 3 天 →</a>
+        </aside>
+        <div class="task-article">
+          <div class="tool-note">
+            <span class="tool-note-icon" aria-hidden="true">✳</span>
+            <p><strong>开始前 30 秒：</strong>任选一个 AI——DeepSeek、豆包、Kimi、通义千问、ChatGPT 都行，手机 App 或网页版都可以，不用注册新账号。下面的提示词都能直接粘贴。</p>
+          </div>
+
+          <section class="task-section" id="steps">
+            <h2 class="task-h2"><span class="task-h2-num">01</span>跟着做</h2>
+            <ol class="steps">
+<li class="step">
+  <span class="step-num" aria-hidden="true">1</span>
+  <div class="step-body">
+    <h3>找一份 1–3 页的材料，先把能认出人的信息去掉</h3>
+    <p>一篇公众号文章、一页会议记录、一段群聊里的长通知、一页产品说明都行。把姓名、手机号、公司名、头像昵称、订单号、地址等删掉或换成化名。会议记录、客户资料可能属于单位——先确认能不能外发。本站不收集你的内容，但你发给 AI 后，就受那家 AI 的隐私政策约束。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">2</span>
+  <div class="step-body">
+    <h3>告诉 AI 这份摘要拿来干什么</h3>
+    <p>先写清楚「给谁看、用来做什么」，再贴材料。用途不同，该留的重点完全不同。用链接的话，先让它复述开头第一句，确认它真的读到了；读不到就回来粘贴正文。</p>
+<div class="prompt-card" data-prompt-card data-prompt-id="d2-main">
+  <div class="prompt-head">
+    <span class="prompt-label">主提示词 · 有结构、有出处的一页摘要</span>
+    <button class="copy-btn" type="button" data-copy-prompt>复制提示词</button>
+  </div>
+  <div class="prompt-fields">
+    <div class="field field--wide"><label class="field-label" for="f-d2-main-purpose">这份摘要的用途</label><input id="f-d2-main-purpose" type="text" data-var="purpose" value="向没看过材料的家人说明怎么预约" placeholder="例如：向没看过材料的同事口头汇报" autocomplete="off" spellcheck="false"></div><div class="field"><label class="field-label" for="f-d2-main-reader">给谁看</label><input id="f-d2-main-reader" type="text" data-var="reader" value="家里的长辈" placeholder="例如：部门负责人" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d2-main-material">材料全文（粘贴到这里）</label><textarea id="f-d2-main-material" data-var="material" rows="4" placeholder="把材料全文粘贴到这里（至少 3 句话）；如果是直接上传文件，复制后把「材料如下」和【…】那一行一起删掉" spellcheck="false"></textarea></div>
+  </div>
+  <div class="prompt-preview">
+    <pre data-prompt-text>请根据我提供的材料，帮我整理一页摘要。我要用这份摘要：【用途，例如：向同事汇报】；读者是：【读者，例如：部门负责人】。
+
+材料如下：
+【把材料全文粘贴到这里；如果你已把文件上传给 AI，请删掉「材料如下」和这一行】
+
+请严格按下面的格式输出，并且只使用材料里出现的信息：
+1. 一句话结论（不超过 40 字）。材料没有明确结论时，写「材料未给出明确结论」。
+2. 关键要点 3～5 条：每条先用不超过 25 字说清一个要点；另起一行写「原文：『……』」，逐字引用依据（不超过 60 字，不改写、不缩写）。原文没有直接对应的句子，就写「原文未直接支持」，不要凑引用。
+3. 材料明确写出的下一步待办（带原句）；没有就写「材料未明确」。
+4. 我的建议下一步（标明是建议，不是原文）1～3 条。
+5. 需要我核实或补充的疑点 1～3 条。
+
+如果材料里找不到你要写的信息，直接写「材料未提到」，不要猜。</pre>
+  </div>
+  <p class="prompt-hint">提示词里已经留好「材料如下」的位置。如果是上传文件，复制后把「材料如下：」和【…】那一行一起删掉即可。</p>
+</div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">3</span>
+  <div class="step-body">
+    <h3>检查它有没有「脑补」</h3>
+    <p>逐条对一眼原文，尤其看数字、时间、人名。然后追问一句，让它自己交代哪里最没把握。</p>
+<div class="followups"><div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 找出最弱的证据</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">这份摘要里，哪些（1～3 条）最不确定、或者原文证据最弱？请逐条说明理由，并标出对应的原文。</p>
+</div></div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">4</span>
+  <div class="step-body">
+    <h3>留下你的最终版</h3>
+    <p>把它生成的一页摘要改到你自己愿意转发为止，贴进下面的「写下你的成果」。抽查 2 条要点，能在原文里逐字找到对应句子，再盖「合格」的章。</p>
+  </div>
+</li>
+</ol>
+          </section>
+
+          <div class="after-steps">
+            <p>做完这 4 步了？下一步：把成果写下来、对照自查、盖章。</p>
+            <a class="btn btn--primary" href="#checklist">去自查 → 写下成果 → 盖章</a>
+          </div>
+
+          <div class="checklist-card" id="checklist">
+  <div class="card-head">
+    <h2 class="task-h2">做完后，自己对照一遍</h2>
+    <span class="check-count" data-check-count>0 / 4</span>
+  </div>
+  <p class="check-hint" data-check-hint>4 项都打勾，再往下盖章。每一项都要能指给自己看，不是「差不多」。自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+  <div class="checklist">
+    <label class="check">
+      <input type="checkbox" data-check-index="0">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我随便抽了 2 条要点，能在原文里逐字找到对应句子（不是「大意差不多」）</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="1">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">一句话结论没有超出材料；材料没写的地方，摘要里明确写了「材料未提到」</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="2">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我至少标出 1 个真实的疑点或信息缺口</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="3">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">最终版里已删掉姓名、手机号、头像、订单号等能认出人的信息</span>
+    </label>
+  </div>
+</div>
+          <details class="fold example-fold" id="example">
+  <summary>
+    <h2 class="fold-title">做完对照：一份合格样例</h2>
+    <span class="fold-meta">展开看</span>
+  </summary>
+  <div class="fold-body">
+    <p class="example-title">示例：一份合格的摘要（虚构的社区通知）</p>
+    <pre class="example-body">一句话结论：社区活动室 3 月 1 日起要线上预约，每次最多 2 小时、每人每周最多 3 次。
+
+关键要点（节选）：
+· 每天 9:00–21:00 开放，周一上午检修不开放。（原文：「周一上午检修不开放」）
+· 可提前 3 天预约；当天提前 10 分钟到前台登记领钥匙。（原文：「可提前 3 天预约」「请提前 10 分钟到前台登记并领取钥匙」）
+· 不能到场至少提前 2 小时取消，否则当月预约次数减 1 次。（原文：「请至少在开始前 2 小时取消，否则当月预约次数将减少 1 次」）
+
+材料明确写的待办：先线上预约；出发前确认是不是周一上午。
+我的建议（不是原文）：第一次用之前，先问一下带小孩算不算一个名额。
+疑点：通知没说「带小孩算不算一个名额」，也没说怎么查剩余次数——要问社区。</pre>
+    <p class="example-foot">示例为示意；实际材料不同，内容会不同。</p>
+  </div>
+</details>
+          
+          <div class="note-card" id="notes">
+  <div class="note-head">
+    <h2 class="task-h2">存下你的成果：最终版一页摘要</h2>
+    <span class="note-status" data-note-status>只保存在本机</span>
+  </div>
+  <textarea data-note rows="8" placeholder="一句话结论：……
+
+关键要点（每条附原文）：
+① ……（原文：「……」）
+② ……
+
+疑点 / 要核实：……
+待办：……" spellcheck="false"></textarea>
+</div>
+          <section class="complete-panel" id="stamp" aria-labelledby="stamp-title">
+  <div class="complete-idle" data-complete-idle>
+    <p class="eyebrow">最后一步</p>
+    <h2 id="stamp-title">这一天，做完了吗？</h2>
+    <p>4 项自查都打上勾、把成果写进上面，再点这里给自己盖个章。想再改改也没关系——以后随时可以回来。</p>
+    <button class="btn btn--yellow" type="button" data-complete-btn>完成第 2 天，盖章 <span aria-hidden="true">✓</span></button>
+    <p class="complete-fine">建议 4 项自查都勾上；有特殊情况也可以跳过。盖章只保存在这台设备上。</p>
+  </div>
+  <div class="complete-done" data-complete-done hidden>
+    <div class="done-layout">
+      <div class="stamp-seal" aria-hidden="true"><span class="stamp-seal-word">已盖章</span><span class="stamp-seal-day">DAY 02</span></div>
+      <div class="done-copy">
+        <p class="eyebrow">已盖章</p>
+        <h2>第 2 天，完成。</h2>
+        <p>今天的笔记已保存在这台设备上。明天见——第 3 天：写一条得体又不尴尬的消息。</p>
+        <div class="done-actions">
+          <a class="btn btn--yellow" href="day-3.html">继续第 3 天：消息 →</a>
+          <button class="btn btn--ghost-light" type="button" data-open-share>生成进度卡</button>
+          <a class="btn btn--ghost-light" href="index.html#days">回到 7 天目录</a>
+        </div>
+        <button type="button" class="link-quiet" data-undo-complete>撤销这一天的盖章</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+          <details class="fold" id="why">
+            <summary>
+              <h2 class="fold-title">为什么这样问</h2>
+              <span class="fold-meta">3 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <div class="why-list">
+<div class="why-item">
+  <h3>用途和读者决定详略</h3>
+  <p>给同事汇报和给自己备忘，需要的是两种摘要。先说「给谁看、拿来做什么」，AI 才知道该留什么、删什么。</p>
+</div>
+<div class="why-item">
+  <h3>固定结构降低阅读成本</h3>
+  <p>结论—要点—疑点—待办，让读的人一眼知道要干嘛，也方便你检查它有没有漏。</p>
+</div>
+<div class="why-item">
+  <h3>出处和「材料未提到」是防编造的两个开关</h3>
+  <p>要求它逐字引原文、允许它说「没提到」，比一句「不要编造」有用得多。但引用也可能被改写——你要回原文抽查。</p>
+</div>
+</div>
+            </div>
+          </details>
+
+          <details class="fold" id="pitfalls">
+            <summary>
+              <h2 class="fold-title">容易踩的坑</h2>
+              <span class="fold-meta">4 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <ul class="pitfall-list">
+<li>直接丢一句「帮我总结一下」——没目的、没格式，得到的是泛泛的复述。</li>
+<li>材料里带身份证号、手机号、头像昵称、订单号、地址、客户名单——先打码或换化名。</li>
+<li>只信摘要不回看原文——数字、人名、日期至少抽查两处。</li>
+<li>「下一步待办」要看清是材料写的还是 AI 的建议——两者不要混。</li>
+</ul>
+            </div>
+          </details>
+
+          <details class="fold" id="help">
+  <summary>
+    <h2 class="fold-title">AI 不配合？7 句救急话</h2>
+    <span class="fold-meta">卡住了再展开</span>
+  </summary>
+  <div class="fold-body">
+    <ul class="help-list">
+<li><strong>它一口气全讲完了，没等我说「继续」</strong><p>没关系，按编号直接读。想让它停一下，就说：「只讲第 2 点，讲完停下来等我。」</p></li>
+<li><strong>它没按格式 / 没给表格</strong><p>把要求再贴一次，并说：「请严格只输出这个格式，不要加解释。」表格就写「只输出一张表格，列名用……」。</p></li>
+<li><strong>它说「已读完全文」，但答得很泛</strong><p>让它「逐字引用最后一段，并说出总页数 / 总节数」；对不上就分段再问。别问「你读到第几页」。</p></li>
+<li><strong>它给不出原文 / 页码</strong><p>说：「找不到就写『找不到』，不要编。」没有原文的结论不要用。</p></li>
+<li><strong>它只夸自己 / 不肯挑毛病</strong><p>改成：「请找 2 个可能不成立的前提或反例；如果没有，就说明为什么。」</p></li>
+<li><strong>上传失败 / 文件太大</strong><p>只粘目录 + 你最关心的 2–3 页；或者分两次问，再对照结论。</p></li>
+<li><strong>回答太短、太空</strong><p>要它「每个要点后面加一个具体例子或原文引用」；或者让它「只讲第 1 点，讲具体一点」。</p></li>
+    </ul>
+  </div>
+</details>
+          <nav class="pager" aria-label="上一天 / 下一天">
+<a class="pager-link" href="day-1.html"><span class="pager-label">← 上一天 · DAY 01</span><span class="pager-title">把不会的概念，真正学会</span></a>
+<a class="pager-link pager-link--next" href="day-3.html"><span class="pager-label">下一天 · DAY 03 →</span><span class="pager-title">写一条得体又不尴尬的消息</span></a>
+</nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-day">DAY 02 · 摘要</span>
+      <span class="mobile-bar-note" data-bar-note>自查 0 / 4</span>
+    </div>
+    <button class="btn btn--yellow btn--tiny" type="button" data-complete-btn>完成并盖章</button>
+    <a class="btn btn--yellow btn--tiny" href="day-3.html" data-next-link hidden>继续第 3 天 →</a>
+  </div>
+  <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+    <div class="stamp-big"><span class="stamp-big-day">DAY 02</span><span class="stamp-big-word">已盖章</span></div>
+    <p class="stamp-overlay-note">第 2 天 · 完成，干得漂亮</p>
+  </div>
+  
+  <div class="gate-dialog" id="gateDialog" hidden>
+    <div class="gate-backdrop" data-gate-cancel></div>
+    <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <p class="mono">还差一点</p>
+      <h2 id="gate-title">还有 <span data-gate-count>2</span> 项自查没勾</h2>
+      <p data-gate-text>自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" data-gate-cancel>回去补勾</button>
+        <button class="btn" type="button" data-gate-proceed>仍然盖章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天</p>
+        <p>一份免费的动手练习册：7 天 7 张任务卡，每天 15–30 分钟，用 AI 做完 7 件真事。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">60 秒试吃</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>免登录 · 不收费 · 不加群</strong></p>
+        <p>进度和笔记只保存在这台设备的浏览器里。</p>
+        <p class="footer-fine">本站是独立制作的免费学习材料，不代表任何 AI 厂商。AI 输出可能有误，重要信息请核实。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.2 · 7 天 · 7 张卡 · 全部免费</span>
+    </div>
+  </footer>
+
+  <div id="share" aria-hidden="true"></div>
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close" type="button" data-close-share aria-label="关闭">×</button>
+      <div class="share-preview">
+        <img id="shareImage" alt="我的 7 天进度卡预览" width="1080" height="1350">
+        <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="share-actions">
+        <p class="mono">我的进度卡</p>
+        <h2 id="shareTitle">把它发出去</h2>
+        <p data-share-copy>把这张图发到朋友圈或小红书，告诉朋友你已经做到哪一天了。</p>
+        <button class="btn btn--primary" type="button" id="downloadShare">保存图片</button>
+        <button class="btn" type="button" id="copyShareText">复制文案（含网址）</button>
+        <p class="share-tip" data-share-hint>手机上也可以长按左边的图片，保存到相册。</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

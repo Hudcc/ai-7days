@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 07 · 让 AI 的答案过一遍「质检」｜AI 实战 7 天</title>
+  <meta name="description" content="AI 说得头头是道，但你真的敢照做吗？最后一天不学新招——把你前 6 天做出的某份成果，或者一段你在意的 AI 回答，拿来做一次真正的核查。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="DAY 07 · 让 AI 的答案过一遍「质检」｜AI 实战 7 天">
+  <meta property="og:description" content="AI 说得头头是道，但你真的敢照做吗？最后一天不学新招——把你前 6 天做出的某份成果，或者一段你在意的 AI 回答，拿来做一次真正的核查。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAY 07 · 让 AI 的答案过一遍「质检」｜AI 实战 7 天">
+  <meta name="twitter:description" content="AI 说得头头是道，但你真的敢照做吗？最后一天不学新招——把你前 6 天做出的某份成果，或者一段你在意的 AI 回答，拿来做一次真正的核查。">
+  <script type="application/json" id="page-data">{"day": 7, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script type="application/json" id="prompt-data">{"d7-main": {"template": "你是我请来的「核查助手」，不是裁判。请帮我核查下面这段内容。我的用途是：{{purpose}}；如果这里错了，最坏后果是：{{stakes}}。\n\n内容来源：{{source}}\n要核查的内容：{{content}}\n\n请严格按顺序做四件事：\n1. 拆主张：把其中所有能被外部查证的说法（数字、日期、政策、规则、人名、研究结论）逐条编号；每条注明该查什么、建议检索词、可能的一手来源类型。不要直接断言真假，不要编链接或页码。\n2. 排优先级：按「错了后果大 × 最可能过时或被编造」列出最该先查的 1～3 条并说明理由。不要为了凑数硬找错误；如果没有明显错误，就写「暂未发现明显错误，但仍建议核实以下……」。反例 / 反方观点只能当作待查假设，不是证据。\n3. 给我核查行动单：每条写「去哪种一手来源、看哪个字段（机构 / 日期 / 适用范围）、看到什么算支持、看到什么算推翻」。\n4. 给一版「未核实版」措辞：把仍需外部核实的部分用【待核实：……】标出，不确定的删掉或改成「据……（待核）」。不要输出「确定 / 很可能」这类由你自评的置信标签——这些由我查完后自己标。", "presets": [], "vars": [{"key": "source", "label": "这段内容是哪来的", "fallback": "【要核查内容的来源】", "value": "第 2 天示例《公司年度体检通知（示例）》（虚构材料，仅演示）", "blockEmpty": false, "blockLabel": "这段内容是哪来的", "warnEmpty": ""}, {"key": "purpose", "label": "我拿它来做什么", "fallback": "【用途】", "value": "确认这几条说法能不能写进我的体检安排里", "blockEmpty": false, "blockLabel": "我拿它来做什么", "warnEmpty": ""}, {"key": "stakes", "label": "如果这里错了，最坏后果是什么", "fallback": "【错了的后果】", "value": "预约迟到、白跑一趟，或者漏带东西", "blockEmpty": false, "blockLabel": "如果这里错了，最坏后果是什么", "warnEmpty": ""}, {"key": "content", "label": "要核查的内容（原文 / AI 回答，100–500 字）", "fallback": "【在这里粘贴要核查的内容】", "value": "① 今年体检安排在 4 月 8 日至 12 日，地点为市第一医院体检中心。② 每天限 80 人，4 月 3 日 18:00 截止。③ 体检当天需空腹 8 小时，7:30–10:00 到院；携带身份证和工牌。④ 体检报告约 10 个工作日后发到个人邮箱；需要纸质报告的请在预约时勾选。", "blockEmpty": true, "blockLabel": "要核查的内容", "warnEmpty": ""}]}}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-task" data-page="task" data-day="7">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AI 实战 7 天 · 首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>一份免费的动手练习册</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <a class="mobile-days-link" href="index.html#days">目录</a>
+      <a class="progress-chip" href="day-1.html" data-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-progress-count-wrap hidden><strong data-progress-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="task-page">
+    <article>
+      <header class="task-hero">
+        <div class="wrap">
+          <div class="task-topline">
+            <a class="back-link" href="index.html#days">← 7 天目录</a>
+            <span class="task-index">DAY 07 / 07</span>
+          </div>
+          <div class="task-hero-grid">
+            <div class="task-hero-copy">
+              <p class="kicker"><span class="kicker-star" aria-hidden="true">✳</span> DAY 07 · 事实核查 · 约 25–30 分钟</p>
+              <h1>让 AI 的答案<br>过一遍「质检」</h1>
+              <p class="task-lede">AI 说得头头是道，但你真的敢照做吗？最后一天不学新招——把你前 6 天做出的某份成果，或者一段你在意的 AI 回答，拿来做一次真正的核查。</p>
+              <div class="use-cases" aria-label="什么时候用得上"><span class="use-cases-label">用得上</span><span class="use-case">前 6 天成果里的数字 / 引用</span><span class="use-case">你最近很在意的一段 AI 回答</span><span class="use-case">政策、价格、规则类说法</span></div>
+              <p class="task-principle"><span class="hand">今天的原则</span><span>AI 自检只是线索；一手来源才算证据。换个来源，自己查一遍。</span></p>
+            </div>
+            <aside class="outcome-card" aria-label="今天你会带走">
+              <h2>今天你会带走</h2>
+              <p class="outcome-big">一份「已核实 / 存疑待查 / 不采用」清单，和一张以后能照抄的核查清单。</p>
+              <ul>
+                <li>拆出 1–3 条最该先查的说法</li><li>打开并核对至少 1 个一手来源</li><li>结论分三栏：不把 AI 的自评当证据</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap task-layout">
+        <aside class="task-toc" aria-label="本页目录">
+          <p class="mono">本页目录</p>
+          <a href="#steps">跟着做</a>
+          <a href="#help">AI 救急话</a>
+          <a href="#checklist">自查表</a>
+          <a href="#example">合格样例</a>
+          <a href="#notes">写下成果</a>
+          <a href="#why">为什么这样问</a>
+          <a href="#pitfalls">容易踩的坑</a>
+          <a href="#stamp">盖章</a>
+          <span class="toc-status" data-task-status>尚未盖章</span>
+          <button class="btn btn--tiny btn--yellow toc-cta" type="button" data-complete-btn>完成并盖章</button>
+          <a class="btn btn--tiny btn--yellow toc-cta" href="finish.html" data-next-link hidden>去结业挑战 →</a>
+        </aside>
+        <div class="task-article">
+          <div class="tool-note">
+            <span class="tool-note-icon" aria-hidden="true">✳</span>
+            <p><strong>开始前 30 秒：</strong>用你已有的 AI（DeepSeek、豆包、Kimi、通义千问都行；还没有就先注册一个）。这个站不用注册，下面的提示词能整段复制。 今天不学新招：翻出你前 6 天成果里的一条说法，或一段你在意的 AI 回答，来一次真正的核查（页面预填了虚构示例，可直接走通流程）。</p>
+          </div>
+
+          <section class="task-section" id="steps">
+            <h2 class="task-h2"><span class="task-h2-num">01</span>跟着做</h2>
+            <ol class="steps">
+<li class="step">
+  <span class="step-num" aria-hidden="true">1</span>
+  <div class="step-body">
+    <h3>选一个要核查的对象，先拿到原文</h3>
+    <p>最好的对象：你前 6 天做出的某份成果里的事实、数字或引用——比如第 2 天摘要里的数字、第 4 天对比表里的价格、第 6 天大纲里的数据。也可以是你最近很在意的一段 AI 回答。页面里已经预填了一个来自第 2 天示例的「体检预约」说法方便你先走通流程（虚构，仅演示）；真实练习时换成你的成果或一段真的 AI 回答，再去找真实的一手来源。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">2</span>
+  <div class="step-body">
+    <h3>让 AI 帮你拆主张、排优先级——它不是裁判</h3>
+    <p>注意：是让它「拆出能被查证的说法、给核查行动单」，不是让它宣布「确定 / 很可能」。它的自评只是线索；最后要你亲自去查。下面两个追问也只是帮你列检索词，不等于核实。</p>
+<div class="prompt-card" data-prompt-card data-prompt-id="d7-main">
+  <div class="prompt-head">
+    <span class="prompt-label">主提示词 · 拆主张、排优先级、给行动单（不是让它当裁判）</span>
+    <button class="copy-btn" type="button" data-copy-prompt>复制提示词</button>
+  </div>
+  <div class="prompt-fields">
+    <div class="field field--wide"><label class="field-label" for="f-d7-main-source">这段内容是哪来的</label><input id="f-d7-main-source" type="text" data-var="source" value="第 2 天示例《公司年度体检通知（示例）》（虚构材料，仅演示）" placeholder="例如：第 2 天摘要里的数字 / 第 4 天对比表里的价格 / 一段 AI 回答" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d7-main-purpose">我拿它来做什么</label><input id="f-d7-main-purpose" type="text" data-var="purpose" value="确认这几条说法能不能写进我的体检安排里" placeholder="例如：准备写进课程作业 / 决定要不要花这笔钱" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d7-main-stakes">如果这里错了，最坏后果是什么</label><input id="f-d7-main-stakes" type="text" data-var="stakes" value="预约迟到、白跑一趟，或者漏带东西" placeholder="例如：会被扣分 / 白花一笔钱 / 误导别人" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d7-main-content">要核查的内容（原文 / AI 回答，100–500 字）</label><textarea id="f-d7-main-content" data-var="content" rows="4" placeholder="把要核查的原文或 AI 回答整段粘贴到这里；如果来自前 6 天成果，写清是哪一天、哪一条" spellcheck="false">① 今年体检安排在 4 月 8 日至 12 日，地点为市第一医院体检中心。② 每天限 80 人，4 月 3 日 18:00 截止。③ 体检当天需空腹 8 小时，7:30–10:00 到院；携带身份证和工牌。④ 体检报告约 10 个工作日后发到个人邮箱；需要纸质报告的请在预约时勾选。</textarea></div>
+    
+  </div>
+  <div class="prompt-preview">
+    <pre data-prompt-text>你是我请来的「核查助手」，不是裁判。请帮我核查下面这段内容。我的用途是：【用途】；如果这里错了，最坏后果是：【错了的后果】。
+
+内容来源：【要核查内容的来源】
+要核查的内容：【在这里粘贴要核查的内容】
+
+请严格按顺序做四件事：
+1. 拆主张：把其中所有能被外部查证的说法（数字、日期、政策、规则、人名、研究结论）逐条编号；每条注明该查什么、建议检索词、可能的一手来源类型。不要直接断言真假，不要编链接或页码。
+2. 排优先级：按「错了后果大 × 最可能过时或被编造」列出最该先查的 1～3 条并说明理由。不要为了凑数硬找错误；如果没有明显错误，就写「暂未发现明显错误，但仍建议核实以下……」。反例 / 反方观点只能当作待查假设，不是证据。
+3. 给我核查行动单：每条写「去哪种一手来源、看哪个字段（机构 / 日期 / 适用范围）、看到什么算支持、看到什么算推翻」。
+4. 给一版「未核实版」措辞：把仍需外部核实的部分用【待核实：……】标出，不确定的删掉或改成「据……（待核）」。不要输出「确定 / 很可能」这类由你自评的置信标签——这些由我查完后自己标。</pre>
+  </div>
+  <p class="prompt-hint">页面里预填了第 2 天示例里的一段虚构内容，方便你先走通流程；真实练习时把「要核查的内容」换成你自己的成果或一段真的 AI 回答。清空内容时不会让你复制。</p>
+</div>
+<details class="fold" id="help">
+  <summary>
+    <h2 class="fold-title">卡住了？AI 不配合的 7 句救急话</h2>
+    <span class="fold-meta">点开</span>
+  </summary>
+  <div class="fold-body">
+    <ul class="help-list">
+<li><strong>它一口气全讲完了，没等我说「继续」</strong><p>没关系，按编号直接读。想让它停一下，就说：「只讲第 2 点，讲完停下来等我。」</p></li>
+<li><strong>它没按格式 / 没给表格</strong><p>把要求再贴一次，并说：「请严格只输出这个格式，不要加解释。」表格就写「只输出一张表格，列名用……」。</p></li>
+<li><strong>它说「已读完全文」，但答得很泛</strong><p>让它「逐字引用最后一段，并说出总页数 / 总节数」；对不上就分段再问。别问「你读到第几页」。</p></li>
+<li><strong>它给不出原文 / 页码</strong><p>说：「找不到就写『找不到』，不要编。」没有原文的结论不要用。</p></li>
+<li><strong>它只夸自己 / 不肯挑毛病</strong><p>改成：「请找 2 个可能不成立的前提或反例；如果没有，就说明为什么。」</p></li>
+<li><strong>上传失败 / 文件太大</strong><p>只粘目录 + 你最关心的 2–3 页；或者分两次问，再对照结论。</p></li>
+<li><strong>回答太短、太空</strong><p>要它「每个要点后面加一个具体例子或原文引用」；或者让它「只讲第 1 点，讲具体一点」。</p></li>
+    </ul>
+  </div>
+</details>
+<div class="followups"><div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 给我自己能查的方法</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">请给我 3 个能自己验证的检查方法、我该搜索的关键词，以及最该看的一手来源类型。不要编具体链接。</p>
+</div>
+<div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">追问 · 还有哪些可能被忽略</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">除了上面这些，这段内容里还有哪些容易被忽略的前提、适用范围或反例？只列待查假设，每条说明该查什么，不要直接下结论。</p>
+</div></div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">3</span>
+  <div class="step-body">
+    <h3>打开至少 1 个一手来源，自己核对</h3>
+    <p>AI 的自检只是线索，不能当证据。真实练习时，请亲自打开一个一手来源：官网公告、原始文件、统计公报、法规原文、原始论文、或原始发布方的那篇官方公众号原文。记下：机构 / 标题 / 发布日期 / 链接（有则）/ 关键原句。搜索时认准机构名 + 官网 / 原文 / 日期；广告、聚合站、转载的自媒体不算一手来源。用本页默认的虚构示例练习时，「一手来源」就是第 2 天示例里的那份通知原文——打开它，逐字对一遍。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">4</span>
+  <div class="step-body">
+    <h3>写一张「已核实 / 存疑 / 不采用」清单</h3>
+    <p>把可以用的、还要查的、要删掉的，各写几条到下面，并把来源记下来。下次直接看清单——这比「我觉得它说得对」可靠。</p>
+  </div>
+</li>
+</ol>
+          </section>
+
+          <div class="after-steps">
+            <p>做完这 4 步了？下一步：把成果写下来、对照自查、盖章。</p>
+            <a class="btn btn--primary" href="#checklist">去自查 → 写下成果 → 盖章</a>
+          </div>
+
+          <div class="checklist-card" id="checklist">
+  <div class="card-head">
+    <h2 class="task-h2">做完后，自己对照一遍</h2>
+    <span class="check-count" data-check-count>0 / 4</span>
+  </div>
+  <p class="check-hint" data-check-hint>4 项都打勾，再往下盖章。每一项都要能指给自己看，不是「差不多」。自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+  <div class="checklist">
+    <label class="check">
+      <input type="checkbox" data-check-index="0">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我拆出了最该先查的 1–3 条说法</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="1">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我打开并核对了至少 1 个一手来源，记下机构 / 标题 / 日期 / 关键句</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="2">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我的三栏清单里，每条关键数字要么有来源，要么标【待核实】或归入「不采用」</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="3">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我没有把 AI 的自评、换模型或同一 AI 再答一遍当作验证</span>
+    </label>
+  </div>
+</div>
+          <details class="fold example-fold" id="example">
+  <summary>
+    <h2 class="fold-title">做完对照：一份合格样例</h2>
+    <span class="fold-meta">展开看</span>
+  </summary>
+  <div class="fold-body">
+    <p class="example-title">示例：一张「已核实 / 存疑 / 不采用」清单（虚构演示）</p>
+    <pre class="example-body">我核查的是（来自第 2 天示例的虚构体检通知）：「今年体检安排在 4 月 8 日至 12 日，地点为市第一医院体检中心」「每天限 80 人，4 月 3 日 18:00 截止」。
+
+✓ 已核实可用：打开第 2 天示例里的通知原文，逐字找到「今年体检安排在 4 月 8 日至 12 日，地点为市第一医院体检中心」「每天限 80 人，4 月 3 日 18:00 截止」——与我的摘要一致。
+？存疑待查：通知没说「改期怎么操作」「家属能不能一起体检」「预约入口在哪」——要问行政。
+× 不采用：我一开始自己补的「周末也能体检」——原文里找不到，删掉。
+
+修正后可以直接用的说法：「请提前在行政系统预约，每天限 80 人，4 月 3 日 18:00 截止；具体预约入口和改期规则，我再去问行政。」
+
+提醒：以上用的是虚构示例；真实练习请换成你自己的成果或一段真的 AI 回答，并打开真实的一手来源。</pre>
+    <p class="example-foot">示例为虚构演示，仅用于练习「逐字核对 + 三栏分类」的流程，不代表任何真实机构或政策。</p>
+  </div>
+</details>
+          <aside class="reference-card" aria-labelledby="reference-title">
+  <h3 id="reference-title">来源可靠度小抄（30 秒判断）</h3>
+  <ul>
+<li>一手：原始发布方 / 原始文件——官网公告、原文、法规、统计公报、原始论文、合同原件、原始发布的那篇官方公众号原文</li>
+<li>二手：转载、解读、权威媒体转述——必须能点回原文</li>
+<li>线索：AI 回答、搜索摘要、自媒体、问答 / 百科——只能当线索，不能当依据</li>
+<li>30 秒判断：谁发布的？哪天？是原文还是转述？有没有第二个独立来源？链接真的能打开吗？</li>
+<li>记录时：链接（有则）/ 原件或截图 / 发布日期（有则，没有写「无日期」）</li>
+  </ul>
+</aside>
+          <div class="note-card" id="notes">
+  <div class="note-head">
+    <h2 class="task-h2">写下：已核实 / 存疑待查 / 不采用</h2>
+    <span class="note-status" data-note-status>只保存在本机</span>
+  </div>
+  <textarea data-note rows="9" aria-label="写下：已核实 / 存疑待查 / 不采用" placeholder="我核查的是：……
+
+✓ 已核实可用：……（来源：机构 / 标题 / 日期 / 链接或原件 / 关键句）
+？存疑待查：……（还要问谁 / 查哪里）
+× 不采用：……（为什么）
+
+修正后可以直接用的说法：……" spellcheck="false"></textarea>
+</div>
+
+          <details class="fold" id="why">
+            <summary>
+              <h2 class="fold-title">为什么这样问</h2>
+              <span class="fold-meta">3 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <div class="why-list">
+<div class="why-item">
+  <h3>让它找错，而不是求它确认</h3>
+  <p>你问「这样对吗」，它容易顺着说对。让它拆主张、列待查线索，才是核查的开始。</p>
+</div>
+<div class="why-item">
+  <h3>AI 的置信度不是证据</h3>
+  <p>它说「确定 / 很可能」也不算数——只有你亲自打开一手来源核对过的，才能写「已核实」。</p>
+</div>
+<div class="why-item">
+  <h3>同一个 AI 再答一遍不算验证</h3>
+  <p>换个模型只算第二意见；查一手来源、问相关专业的人，才算真正的验证。</p>
+</div>
+</div>
+            </div>
+          </details>
+
+          <details class="fold" id="pitfalls">
+            <summary>
+              <h2 class="fold-title">容易踩的坑</h2>
+              <span class="fold-meta">5 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <ul class="pitfall-list">
+<li>让同一个 AI「再认真回答一次」——它可能更礼貌地坚持原来的说法；换模型也只是第二意见，不能替代一手来源。</li>
+<li>AI 给的反例和链接也可能是编的——反例只是待查假设，链接必须自己打开。</li>
+<li>如果你硬要它「找出错误」，它会凑数——现在允许它写「暂未发现明显错误」。</li>
+<li>医疗、法律、投资、保险理赔等高风险问题——只做初步了解，最终找专业人士或官方渠道；别拿 AI 当最后裁判。</li>
+<li>先看课程 / 单位对 AI 使用的规定；核查不等于可以照抄。</li>
+</ul>
+            </div>
+          </details>
+
+          <section class="complete-panel" id="stamp" aria-labelledby="stamp-title">
+  <div class="complete-idle" data-complete-idle>
+    <p class="eyebrow">最后一步</p>
+    <h2 id="stamp-title">这一天，做完了吗？</h2>
+    <p>4 项自查都打上勾、把成果写进上面，再点这里给自己盖个章。想再改改也没关系——以后随时可以回来。</p>
+    <button class="btn btn--yellow" type="button" data-complete-btn>完成第 7 天，盖章 <span aria-hidden="true">✓</span></button>
+    <p class="complete-fine">建议 4 项自查都勾上；有特殊情况也可以跳过。盖章只保存在这台设备上。</p>
+  </div>
+  <div class="complete-done" data-complete-done hidden>
+    <div class="done-layout">
+      <div class="stamp-seal" aria-hidden="true"><span class="stamp-seal-word">已盖章</span><span class="stamp-seal-day">DAY 07</span></div>
+      <div class="done-copy">
+        <p class="eyebrow">已盖章</p>
+        <h2>7 天，全部完成。</h2>
+        <p>7 张卡都盖完了。去「结业挑战」不看模板做一件新事——达到「合格」，才算真的带走。也可以先把 7 天成果整理成册。</p>
+        <div class="done-actions">
+          <button class="btn btn--yellow" type="button" data-open-share>生成我的进度卡</button>
+          <a class="btn btn--ghost-light" href="finish.html">来一次结业挑战 →</a>
+          <a class="btn btn--ghost-light" href="portfolio.html">整理我的成果册</a>
+        </div>
+        <p class="done-quiet"><a href="index.html#days">再看一遍 7 天</a><span>·</span><button type="button" class="link-quiet" data-undo-complete>撤销这一天的盖章</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+          <nav class="pager" aria-label="上一天 / 下一天">
+<a class="pager-link" href="day-6.html"><span class="pager-label">← 上一天 · DAY 06</span><span class="pager-title">把想法变成一份能拿出手的汇报大纲</span></a>
+<a class="pager-link pager-link--next" href="finish.html"><span class="pager-label">7 天之后 · 结业挑战 →</span><span class="pager-title">不看模板，再做一件新事</span></a>
+</nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-day">DAY 07 · 验证</span>
+      <span class="mobile-bar-note" data-bar-note>自查 0 / 4</span>
+    </div>
+    <button class="btn btn--yellow btn--tiny" type="button" data-bar-btn>先看步骤</button>
+    <a class="btn btn--yellow btn--tiny" href="finish.html" data-next-link hidden>去结业挑战 →</a>
+  </div>
+  <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+    <div class="stamp-big"><span class="stamp-big-day">DAY 07</span><span class="stamp-big-word">已盖章</span></div>
+    <p class="stamp-overlay-note">第 7 天 · 完成，干得漂亮</p>
+  </div>
+  
+  <div class="gate-dialog" id="gateDialog" hidden>
+    <div class="gate-backdrop" data-gate-cancel></div>
+    <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <p class="mono">还差一点</p>
+      <h2 id="gate-title">还有 <span data-gate-count>2</span> 项自查没勾</h2>
+      <p data-gate-text>还有 2 项自查没勾。建议回去补完；如果确实有特殊情况，也可以仍然盖章。</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" data-gate-cancel>回去补勾</button>
+        <button class="btn" type="button" data-gate-proceed>仍然盖章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天</p>
+        <p>一份免费的动手练习册：7 天 7 张任务卡，每天 15–30 分钟，用 AI 做完 7 件真事。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="finish.html">结业挑战</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="feedback.html">写反馈 / 找作者</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>免登录 · 进度只存本机</strong></p>
+        <p>7 天 7 张卡，全部免费；进度和笔记只保存在这台设备的浏览器里。</p>
+        <p class="footer-fine">本站是独立制作的免费学习材料，不代表任何 AI 厂商。AI 输出可能有误，重要信息请核实。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.3 · 7 天 · 7 张卡</span>
+    </div>
+  </footer>
+
+  <div id="share" aria-hidden="true"></div>
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close" type="button" data-close-share aria-label="关闭">×</button>
+      <div class="share-preview">
+        <img id="shareImage" alt="我的 7 天进度卡预览" width="1080" height="1350">
+        <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="share-actions">
+        <p class="mono">我的进度卡</p>
+        <h2 id="shareTitle">我的 7 天进度卡</h2>
+        <p data-share-copy>把这张图发到朋友圈或小红书，告诉朋友你已经做到哪一天了。</p>
+        <button class="btn btn--primary" type="button" id="downloadShare">保存图片并复制文案</button>
+        <button class="btn" type="button" id="copyShareText">只复制文案（含网址）</button>
+        <p class="share-tip" data-share-hint>手机上也可以长按左边的图片，保存到相册。</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
