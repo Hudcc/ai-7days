@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 04 · 让 AI 帮你做选择，而不是替你做决定｜AI 实战 7 天</title>
+  <meta name="description" content="挑一个最近的小决定——周末去哪、买什么、报不报班。别问「我该选哪个」，先把你真正在乎的标准告诉 AI，让它列方案、算代价，最后你来拍板。">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 实战 7 天">
+  <meta property="og:title" content="DAY 04 · 让 AI 帮你做选择，而不是替你做决定｜AI 实战 7 天">
+  <meta property="og:description" content="挑一个最近的小决定——周末去哪、买什么、报不报班。别问「我该选哪个」，先把你真正在乎的标准告诉 AI，让它列方案、算代价，最后你来拍板。">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAY 04 · 让 AI 帮你做选择，而不是替你做决定｜AI 实战 7 天">
+  <meta name="twitter:description" content="挑一个最近的小决定——周末去哪、买什么、报不报班。别问「我该选哪个」，先把你真正在乎的标准告诉 AI，让它列方案、算代价，最后你来拍板。">
+  <script type="application/json" id="page-data">{"day": 4, "total": 7, "shortLabels": ["概念", "摘要", "消息", "选择", "长文", "汇报", "验证"], "titles": ["把不会的概念，真正学会", "把杂乱资料，变成一页摘要", "写一条得体又不尴尬的消息", "让 AI 帮你做选择，而不是替你做决定", "读完一份长文件，问出关键问题", "把想法变成一份能拿出手的汇报大纲", "让 AI 的答案过一遍「质检」"], "teasers": ["一段能复述给别人的解释", "一页有出处的摘要", "一条敢发出去的消息", "一张对比表 + 一个决定", "5 条有原文依据的结论", "一份能拿出手的汇报大纲", "一份把 AI 答案改靠谱的核查记录"], "feedbackUrl": "", "siteUrl": ""}</script>
+  <script type="application/json" id="prompt-data">{"d4-main": {"template": "我正要做决定：{{decision}}\n我的情况与限制：{{constraints}}\n我在乎的标准（按重要程度排序）：{{criteria}}\n\n请帮我：\n1. 先问我 2～3 个还没说清、但会影响选择的问题（一次问完）；在我回答前，只问问题，不要给方案或表格；\n2. 等我回答后，给出 3 个真正不同的方案，并说明每个方案最适合谁；其中至少一个必须是「不做 / 延后 / 留在家里 / 换个更省事的替代方案」；\n3. 先不要输出对比表——等我回答完、下一条告诉你打分和权重后，再一起比较；\n4. 指出我可能忽略的风险，以及哪些信息需要我去核实。\n先不要替我拍板。", "presets": [], "vars": [{"key": "decision", "label": "我在做什么决定", "fallback": "【你要做的决定】", "value": "这个周末两天、预算 500 元，是去周边古镇玩，还是留在市区看展、吃顿好的？", "blockEmpty": false, "blockLabel": "我在做什么决定", "warnEmpty": ""}, {"key": "constraints", "label": "我的情况与限制", "fallback": "【你的情况与限制】", "value": "两个人；其中一人不太能走远路；不想太累；周六早上才能出发", "blockEmpty": false, "blockLabel": "我的情况与限制", "warnEmpty": ""}, {"key": "criteria", "label": "我在乎的标准（按重要程度排序）", "fallback": "【你在乎的标准，按重要程度排序】", "value": "1. 放松、不累 2. 不超预算 3. 来回方便 4. 两个人都能玩得开心", "blockEmpty": false, "blockLabel": "我在乎的标准（按重要程度排序）", "warnEmpty": ""}]}}</script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-task" data-page="task" data-day="4">
+  <a class="skip-link" href="#main">跳到正文</a><noscript><div class="noscript-note">这个站需要开启 JavaScript 才能保存进度、复制提示词和盖章；文字内容仍可正常阅读。</div></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AI 实战 7 天 · 首页">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-text">AI 实战 7 天<small>一份免费的动手练习册</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="index.html#faq">常见问题</a>
+      </nav>
+      <a class="mobile-days-link" href="index.html#days">目录</a>
+      <a class="progress-chip" href="day-1.html" data-progress-link aria-label="开始第 1 天">
+        <span class="progress-chip-label" data-progress-label>开始第 1 天</span>
+        <span class="progress-chip-count" data-progress-count-wrap hidden><strong data-progress-count>0</strong> / 7</span>
+        <span class="progress-chip-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="task-page">
+    <article>
+      <header class="task-hero">
+        <div class="wrap">
+          <div class="task-topline">
+            <a class="back-link" href="index.html#days">← 7 天目录</a>
+            <span class="task-index">DAY 04 / 07</span>
+          </div>
+          <div class="task-hero-grid">
+            <div class="task-hero-copy">
+              <p class="kicker"><span class="kicker-star" aria-hidden="true">✳</span> DAY 04 · 思考决策 · 约 20–25 分钟</p>
+              <h1>让 AI 帮你做选择，<br>而不是替你做决定</h1>
+              <p class="task-lede">挑一个最近的小决定——周末去哪、买什么、报不报班。别问「我该选哪个」，先把你真正在乎的标准告诉 AI，让它列方案、算代价，最后你来拍板。</p>
+              <div class="use-cases" aria-label="什么时候用得上"><span class="use-cases-label">用得上</span><span class="use-case">周末 / 假期怎么安排</span><span class="use-case">买什么、报不报班</span><span class="use-case">两个 offer / 两个方案怎么选</span></div>
+              <p class="task-principle"><span class="hand">今天的原则</span><span>先说你在乎什么，再让它列方案、讲代价，最后自己拍板。</span></p>
+            </div>
+            <aside class="outcome-card" aria-label="今天你会带走">
+              <h2>今天你会带走</h2>
+              <p class="outcome-big">3 个真正不同的方案、一张按你在乎的标准排的对比表，以及你自己拍板的底气。</p>
+              <ul>
+                <li>3 个真正不同的选项（含不做 / 延后 / 替代）</li><li>一张按你的标准打分的对比表，并换权重重算过</li><li>哪些信息要自己去核实，什么情况下会改选</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap task-layout">
+        <aside class="task-toc" aria-label="本页目录">
+          <p class="mono">本页目录</p>
+          <a href="#steps">跟着做</a>
+          <a href="#help">AI 救急话</a>
+          <a href="#checklist">自查表</a>
+          <a href="#example">合格样例</a>
+          <a href="#notes">写下成果</a>
+          <a href="#why">为什么这样问</a>
+          <a href="#pitfalls">容易踩的坑</a>
+          <a href="#extra">课外小知识</a>
+          <a href="#stamp">盖章</a>
+          <span class="toc-status" data-task-status>尚未盖章</span>
+          <button class="btn btn--tiny btn--yellow toc-cta" type="button" data-complete-btn>完成并盖章</button>
+          <a class="btn btn--tiny btn--yellow toc-cta" href="day-5.html" data-next-link hidden>继续第 5 天 →</a>
+        </aside>
+        <div class="task-article">
+          <div class="tool-note">
+            <span class="tool-note-icon" aria-hidden="true">✳</span>
+            <p><strong>开始前 30 秒：</strong>用你已有的 AI（DeepSeek、豆包、Kimi、通义千问都行；还没有就先注册一个）。这个站不用注册，下面的提示词能整段复制。</p>
+          </div>
+          <div class="lite-link-banner">
+            <span>觉得字多、看着累？</span>
+            <a href="lite-day-4.html">看今天的大字精简版 →</a>
+          </div>
+
+          <section class="task-section" id="steps">
+            <h2 class="task-h2"><span class="task-h2-num">01</span>跟着做</h2>
+            <ol class="steps">
+<li class="step">
+  <span class="step-num" aria-hidden="true">1</span>
+  <div class="step-body">
+    <h3>选一个真实的小决定</h3>
+    <p>别拿「人生该怎么过」练手，选一个这周真要做的决定：周末两天怎么安排、预算 500 元怎么花、要不要报一个课。只练低风险、可逆、这周能核实的小决定；停药、就医、投资、辞职这类高风险决定，请找专业人士。</p>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">2</span>
+  <div class="step-body">
+    <h3>把你的标准写出来，再发给 AI</h3>
+    <p>注意「我在乎的标准」要按重要程度排序——这是整段提示词里最值钱的部分。第一次发过去，AI 应该只问你 2～3 个问题；等它问完，再进入下一步。</p>
+<div class="prompt-card" data-prompt-card data-prompt-id="d4-main">
+  <div class="prompt-head">
+    <span class="prompt-label">主提示词 · 先反问，再给 3 个不同的方案</span>
+    <button class="copy-btn" type="button" data-copy-prompt>复制提示词</button>
+  </div>
+  <div class="prompt-fields">
+    <div class="field field--wide"><label class="field-label" for="f-d4-main-decision">我在做什么决定</label><input id="f-d4-main-decision" type="text" data-var="decision" value="这个周末两天、预算 500 元，是去周边古镇玩，还是留在市区看展、吃顿好的？" placeholder="例如：周末两天、预算 500 元，怎么安排？" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d4-main-constraints">我的情况与限制</label><input id="f-d4-main-constraints" type="text" data-var="constraints" value="两个人；其中一人不太能走远路；不想太累；周六早上才能出发" placeholder="预算、时间、地点、和谁一起等" autocomplete="off" spellcheck="false"></div><div class="field field--wide"><label class="field-label" for="f-d4-main-criteria">我在乎的标准（按重要程度排序）</label><textarea id="f-d4-main-criteria" data-var="criteria" rows="4" placeholder="例如：1. 不超预算 2. 轻便好带 3. 售后方便" spellcheck="false">1. 放松、不累 2. 不超预算 3. 来回方便 4. 两个人都能玩得开心</textarea></div>
+    
+  </div>
+  <div class="prompt-preview">
+    <pre data-prompt-text>我正要做决定：【你要做的决定】
+我的情况与限制：【你的情况与限制】
+我在乎的标准（按重要程度排序）：【你在乎的标准，按重要程度排序】
+
+请帮我：
+1. 先问我 2～3 个还没说清、但会影响选择的问题（一次问完）；在我回答前，只问问题，不要给方案或表格；
+2. 等我回答后，给出 3 个真正不同的方案，并说明每个方案最适合谁；其中至少一个必须是「不做 / 延后 / 留在家里 / 换个更省事的替代方案」；
+3. 先不要输出对比表——等我回答完、下一条告诉你打分和权重后，再一起比较；
+4. 指出我可能忽略的风险，以及哪些信息需要我去核实。
+先不要替我拍板。</pre>
+  </div>
+  <p class="prompt-hint">方框里是示例，直接改成你的情况。至少改一处与你有关的信息；空着会保留【提示】，AI 只能给泛泛的答案。</p>
+</div>
+<details class="fold" id="help">
+  <summary>
+    <h2 class="fold-title">卡住了？AI 不配合的 7 句救急话</h2>
+    <span class="fold-meta">点开</span>
+  </summary>
+  <div class="fold-body">
+    <ul class="help-list">
+<li><strong>它一口气全讲完了，没等我说「继续」</strong><p>没关系，按编号直接读。想让它停一下，就说：「只讲第 2 点，讲完停下来等我。」</p></li>
+<li><strong>它没按格式 / 没给表格</strong><p>把要求再贴一次，并说：「请严格只输出这个格式，不要加解释。」表格就写「只输出一张表格，列名用……」。</p></li>
+<li><strong>它说「已读完全文」，但答得很泛</strong><p>让它「逐字引用最后一段，并说出总页数 / 总节数」；对不上就分段再问。别问「你读到第几页」。</p></li>
+<li><strong>它给不出原文 / 页码</strong><p>说：「找不到就写『找不到』，不要编。」没有原文的结论不要用。</p></li>
+<li><strong>它只夸自己 / 不肯挑毛病</strong><p>改成：「请找 2 个可能不成立的前提或反例；如果没有，就说明为什么。」</p></li>
+<li><strong>上传失败 / 文件太大</strong><p>只粘目录 + 你最关心的 2–3 页；或者分两次问，再对照结论。</p></li>
+<li><strong>回答太短、太空</strong><p>要它「每个要点后面加一个具体例子或原文引用」；或者让它「只讲第 1 点，讲具体一点」。</p></li>
+    </ul>
+  </div>
+</details>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">3</span>
+  <div class="step-body">
+    <h3>它问完后，逐条回答——别让它替你编</h3>
+    <p>AI 通常会先问你 2～3 个问题。逐条回答它；不知道就写「不确定」，别让它替你编。回答完，再复制下面的追问。如果它没先问就直接给了方案，先发「先别给方案」那句。</p>
+<div class="followups"><div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">兜底 · 它没先问就给了方案时</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">请先别给方案，先问我 2～3 个会影响选择的问题；等我回答后，再给方案。</p>
+</div>
+<div class="followup">
+  <div class="followup-head">
+    <span class="followup-label">桥接 · 回答完它的问题后发这句</span>
+    <button class="copy-btn copy-btn--ghost" type="button" data-copy-followup>复制</button>
+  </div>
+  <p class="followup-text">请基于我上面的回答，继续：
+1) 按我的标准排序给权重（第 1 位 4 分、第 2 位 3 分、第 3 位 2 分、第 4 位 1 分；如果我另说了权重，以我说的为准），做一张对比表：每项 1–5 分 × 权重，每格写依据；没把握的写「需核实」，不要编参数；
+2) 给出你的推荐，并说明什么新信息会让我改选；
+3) 分别把第 2 项和第 3 项换成第一权重，各重算一次，告诉我哪个标准是决定性的；
+4) 当反方，挑这个推荐最可能让我后悔的地方；
+5) 3 个方案里至少有一个是「不做 / 延后 / 替代方案」。</p>
+</div></div>
+  </div>
+</li>
+<li class="step">
+  <span class="step-num" aria-hidden="true">4</span>
+  <div class="step-body">
+    <h3>自己核实关键事实，再拍板</h3>
+    <p>价格、天气、开放时间、库存、政策这些会过期的信息，去官方渠道看一眼。把最终决定、理由、代价、什么情况下会改选，一起贴到下面。</p>
+  </div>
+</li>
+</ol>
+          </section>
+
+          <div class="after-steps">
+            <p>做完这 4 步了？下一步：把成果写下来、对照自查、盖章。</p>
+            <a class="btn btn--primary" href="#checklist">去自查 → 写下成果 → 盖章</a>
+          </div>
+
+          <div class="checklist-card" id="checklist">
+  <div class="card-head">
+    <h2 class="task-h2">做完后，自己对照一遍</h2>
+    <span class="check-count" data-check-count>0 / 4</span>
+  </div>
+  <p class="check-hint" data-check-hint>4 项都打勾，再往下盖章。每一项都要能指给自己看，不是「差不多」。自查不是走过场：4 项都打勾再去盖章。如果确实有特殊情况，也可以选择仍然盖章。</p>
+  <div class="checklist">
+    <label class="check">
+      <input type="checkbox" data-check-index="0">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">三个方案真的不一样，其中至少一个是「不做 / 延后 / 替代」</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="1">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">对比表用的是我的标准，并且我把第 2、3 项换成第一权重重算过</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="2">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我至少自己核实了 2 个关键事实</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" data-check-index="3">
+      <span class="check-box" aria-hidden="true"></span>
+      <span class="check-text">我知道为什么选它、代价是什么，以及什么情况下会改选</span>
+    </label>
+  </div>
+</div>
+          <details class="fold example-fold" id="example">
+  <summary>
+    <h2 class="fold-title">做完对照：一份合格样例</h2>
+    <span class="fold-meta">展开看</span>
+  </summary>
+  <div class="fold-body">
+    <p class="example-title">示例（节选）：拍板记录 + 换权重的结论</p>
+    <pre class="example-body">我的决定：这个周末留在市区，看展 + 吃顿好的。
+理由：按「放松不累 4、不超预算 3、来回方便 2、两人开心 1」加权打分，留在市区 38 分、在家 34 分、古镇 31 分。
+重算：把「不超预算」换成第一权重后，在家方案反超到第一——说明预算很关键；我最后仍选了市区，因为问过展馆、确认了开放时间，而且朋友最近很累、不想坐车。
+代价：少了「出去玩」的新鲜感，预算比平时多花约 200 元。
+什么情况下会改选：周六天气特别好、或者朋友愿意开车，就去古镇。
+我核实的事实：查了展馆官方公众号的开放时间和预约要求；查了古镇来回车程。</pre>
+    <p class="example-foot">示例为示意：分数是演示用的，不是标准答案；你的标准和权重才重要。对比表略。</p>
+  </div>
+</details>
+          
+          <div class="note-card" id="notes">
+  <div class="note-head">
+    <h2 class="task-h2">写下：我的最终决定 + 理由 + 什么情况下会改选</h2>
+    <span class="note-status" data-note-status>只保存在本机</span>
+  </div>
+  <textarea data-note rows="7" aria-label="写下：我的最终决定 + 理由 + 什么情况下会改选" placeholder="我决定……
+因为我最看重……
+它的代价是……
+什么情况下我会改选……
+我核实的事实：……" spellcheck="false"></textarea>
+</div>
+
+          <details class="fold" id="why">
+            <summary>
+              <h2 class="fold-title">为什么这样问</h2>
+              <span class="fold-meta">3 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <div class="why-list">
+<div class="why-item">
+  <h3>标准由你排序</h3>
+  <p>模型常给出四平八稳的答案，但你可能更在乎便宜或省事。把你的排序交出去，它才会按你的价值来比。</p>
+</div>
+<div class="why-item">
+  <h3>让它先反问，你来回答</h3>
+  <p>关键的约束（预算、时间、同行的人）往往你没说。让它先问 2～3 个问题；但回答必须由你来——否则它只是替你编了一个你的情况。</p>
+</div>
+<div class="why-item">
+  <h3>换权重重算，才知道哪个标准是决定性的</h3>
+  <p>推荐不是重点，知道「什么情况下该换选择」才是。这是决策课最值钱的一步，别跳过。</p>
+</div>
+</div>
+            </div>
+          </details>
+
+          <details class="fold" id="pitfalls">
+            <summary>
+              <h2 class="fold-title">容易踩的坑</h2>
+              <span class="fold-meta">4 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <ul class="pitfall-list">
+<li>只练低风险、可逆、这周能核实的小决定；停药、就医、投资、辞职这类高风险决定，请找专业人士。</li>
+<li>价格、天气、政策、库存有时效性——别把 AI 的话当最新事实。</li>
+<li>你心里早有答案时，别让它只夸你的选择；主动要反方意见。</li>
+<li>「方案里至少有一个不做 / 延后 / 替代」——防止它只给你一个安全答案。</li>
+</ul>
+            </div>
+          </details>
+
+          <details class="fold extra-fold" id="extra">
+            <summary>
+              <h2 class="fold-title">课外小知识</h2>
+              <span class="fold-meta">1 条 · 展开看</span>
+            </summary>
+            <div class="fold-body">
+              <h3>AI 能帮你列，不能替你选</h3>
+              <p>好决定不是「AI 替你选的那个」，而是你想明白了：我为什么这样选，什么情况下会改。</p>
+            </div>
+          </details>
+
+          <section class="complete-panel" id="stamp" aria-labelledby="stamp-title">
+  <div class="complete-idle" data-complete-idle>
+    <p class="eyebrow">最后一步</p>
+    <h2 id="stamp-title">这一天，做完了吗？</h2>
+    <p>4 项自查都打上勾、把成果写进上面，再点这里给自己盖个章。想再改改也没关系——以后随时可以回来。</p>
+    <button class="btn btn--yellow" type="button" data-complete-btn>完成第 4 天，盖章 <span aria-hidden="true">✓</span></button>
+    <p class="complete-fine">建议 4 项自查都勾上；有特殊情况也可以跳过。盖章只保存在这台设备上。</p>
+  </div>
+  <div class="complete-done" data-complete-done hidden>
+    <div class="done-layout">
+      <div class="stamp-seal" aria-hidden="true"><span class="stamp-seal-word">已盖章</span><span class="stamp-seal-day">DAY 04</span></div>
+      <div class="done-copy">
+        <p class="eyebrow">已盖章</p>
+        <h2>第 4 天，完成。</h2>
+        <p>今天的笔记已保存在这台设备上。明天见——第 5 天：读完一份长文件，问出关键问题。也可以先去「我的成果册」看看。</p>
+        <div class="done-actions">
+          <a class="btn btn--yellow" href="day-5.html">继续第 5 天：长文 →</a>
+          <button class="btn btn--ghost-light" type="button" data-open-share>生成进度卡</button>
+          <a class="btn btn--ghost-light" href="portfolio.html">我的成果册</a>
+        </div>
+        <p class="done-quiet"><a href="index.html#days">回到 7 天目录</a><span>·</span><button type="button" class="link-quiet" data-undo-complete>撤销这一天的盖章</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+          <nav class="pager" aria-label="上一天 / 下一天">
+<a class="pager-link" href="day-3.html"><span class="pager-label">← 上一天 · DAY 03</span><span class="pager-title">写一条得体又不尴尬的消息</span></a>
+<a class="pager-link pager-link--next" href="day-5.html"><span class="pager-label">下一天 · DAY 05 →</span><span class="pager-title">读完一份长文件，问出关键问题</span></a>
+</nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-day">DAY 04 · 选择</span>
+      <span class="mobile-bar-note" data-bar-note>自查 0 / 4</span>
+    </div>
+    <button class="btn btn--yellow btn--tiny" type="button" data-bar-btn>先看步骤</button>
+    <a class="btn btn--yellow btn--tiny" href="day-5.html" data-next-link hidden>继续第 5 天 →</a>
+  </div>
+  <div class="stamp-overlay" id="stampOverlay" aria-hidden="true">
+    <div class="stamp-big"><span class="stamp-big-day">DAY 04</span><span class="stamp-big-word">已盖章</span></div>
+    <p class="stamp-overlay-note">第 4 天 · 完成，干得漂亮</p>
+  </div>
+  
+  <div class="gate-dialog" id="gateDialog" hidden>
+    <div class="gate-backdrop" data-gate-cancel></div>
+    <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <p class="mono">还差一点</p>
+      <h2 id="gate-title">还有 <span data-gate-count>2</span> 项自查没勾</h2>
+      <p data-gate-text>还有 2 项自查没勾。建议回去补完；如果确实有特殊情况，也可以仍然盖章。</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" data-gate-cancel>回去补勾</button>
+        <button class="btn" type="button" data-gate-proceed>仍然盖章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <p class="footer-title">AI 实战 7 天</p>
+        <p>一份免费的动手练习册：7 天 7 张任务卡，每天 15–30 分钟，用 AI 做完 7 件真事。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html#days">7 天目录</a>
+        <a href="index.html#demo">3 分钟试吃</a>
+        <a href="portfolio.html">我的成果册</a>
+        <a href="finish.html">结业挑战</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="feedback.html">写反馈 / 找作者</a>
+      </nav>
+      <div class="footer-note">
+        <p><strong>免登录 · 进度只存本机</strong></p>
+        <p>7 天 7 张卡，全部免费；进度和笔记只保存在这台设备的浏览器里。</p>
+        <p class="footer-fine">本站是独立制作的免费学习材料，不代表任何 AI 厂商。AI 输出可能有误，重要信息请核实。</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 AI 实战 7 天</span>
+      <span>v0.4 · 7 天 · 7 张卡</span>
+    </div>
+  </footer>
+
+  <div id="share" aria-hidden="true"></div>
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close" type="button" data-close-share aria-label="关闭">×</button>
+      <div class="share-preview">
+        <img id="shareImage" alt="我的 7 天进度卡预览" width="1080" height="1350">
+        <canvas id="shareCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+      </div>
+      <div class="share-actions">
+        <p class="mono">我的进度卡</p>
+        <h2 id="shareTitle">我的 7 天进度卡</h2>
+        <p data-share-copy>把这张图发到朋友圈或小红书，告诉朋友你已经做到哪一天了。</p>
+        <button class="btn btn--primary" type="button" id="downloadShare">保存图片并复制文案</button>
+        <button class="btn" type="button" id="copyShareText">只复制文案（含网址）</button>
+        <p class="share-tip" data-share-hint>手机上也可以长按左边的图片，保存到相册。</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
